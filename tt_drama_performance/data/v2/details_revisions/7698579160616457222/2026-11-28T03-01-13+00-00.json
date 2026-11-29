@@ -1,0 +1,266 @@
+{
+ "asOf": "2026-11-26",
+ "failures": {
+  "accounts": "平台不允许选择 2026-10-28",
+  "audience-stats": "平台不允许选择 2026-10-28",
+  "traffic-added": "平台不允许选择 2026-10-28",
+  "traffic-stats": "平台不允许选择 2026-10-28"
+ },
+ "fallbacks": {
+  "accounts": "requested_range_unavailable",
+  "traffic-added": "requested_range_unavailable",
+  "traffic-stats": "requested_range_unavailable"
+ },
+ "id": "7698579160616457222",
+ "lastAttempt": "2026-11-28T03:01:13+00:00",
+ "name": "My Boss Is a Superstar",
+ "requested": {
+  "end": "2026-11-26",
+  "start": "2026-10-28"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-11-28T03:01:55+00:00",
+   "data": [
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 2.0,
+     "collectionId": "7702589925225141268",
+     "handle": "altatv_id",
+     "name": "AltaTV",
+     "region": "ID"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 3.0,
+     "collectionId": "7702589929452393492",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    },
+    {
+     "collectionId": "7702551913866384404",
+     "handle": "altatv_eg",
+     "name": "AltaTV",
+     "region": "EG"
+    },
+    {
+     "collectionId": "7702551949350245396",
+     "handle": "altatv_jp",
+     "name": "AltaTV",
+     "region": "JP"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 1.0,
+     "collectionId": "7700816271252050952",
+     "handle": "altatvapp_shortdrama",
+     "name": "altatvapp_shortdrama",
+     "region": "CA"
+    },
+    {
+     "collectionId": "7702699521268274197",
+     "handle": "altatv_th",
+     "name": "AltaTV",
+     "region": "TH"
+    },
+    {
+     "collectionId": "7702551990472234004",
+     "handle": "altatv_vn",
+     "name": "AltaTV",
+     "region": "VN"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 5.0,
+     "collectionId": "7702551969822692372",
+     "handle": "altatv_mx",
+     "name": "AltaTV",
+     "region": "MX"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 55.28,
+     "collectionId": "7702420604733101062",
+     "handle": "altatvapp",
+     "name": "Altatvapp",
+     "region": "US"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 5.38,
+     "collectionId": "7702551958984381461",
+     "handle": "altatv_sa",
+     "name": "AltaTV",
+     "region": "SA"
+    }
+   ],
+   "end": "2026-11-24",
+   "start": "2026-11-24"
+  },
+  "audience-stats": {
+   "checked": "2026-11-27T11:01:30+00:00",
+   "data": {
+    "age": {
+     "l3": 5.939,
+     "l4": 27.4782,
+     "l5": 40.829,
+     "unknown": 25.7537
+    },
+    "gender": {
+     "female": 18.7539,
+     "gender_unknown": 37.4458,
+     "male": 43.8004
+    }
+   },
+   "end": "2026-11-25",
+   "start": "2026-10-27"
+  },
+  "traffic-added": {
+   "checked": "2026-11-28T03:01:55+00:00",
+   "data": [
+    {
+     "collectionId": "7700816271252050952",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702551913866384404",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702551949350245396",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702551990472234004",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702589925225141268",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702699521268274197",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7702551969822692372",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 1
+    },
+    {
+     "collectionId": "7702589929452393492",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 1
+    },
+    {
+     "collectionId": "7702420604733101062",
+     "com": 0,
+     "fav": 0,
+     "like": 2,
+     "qv": 2
+    },
+    {
+     "collectionId": "7702551958984381461",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 32
+    }
+   ],
+   "end": "2026-11-24",
+   "start": "2026-11-24"
+  },
+  "traffic-stats": {
+   "checked": "2026-11-28T03:01:55+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "other_profile",
+     "pct": 93.1373
+    },
+    {
+     "collectionId": null,
+     "key": "recommend",
+     "pct": 0.9804
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 3.9216
+    },
+    {
+     "collectionId": null,
+     "key": "tab",
+     "pct": 1.9608
+    },
+    {
+     "collectionId": "7702420604733101062",
+     "key": "search",
+     "pct": 8.3333
+    },
+    {
+     "collectionId": "7702420604733101062",
+     "key": "tab",
+     "pct": 16.6667
+    },
+    {
+     "collectionId": "7702420604733101062",
+     "key": "other_profile",
+     "pct": 75.0
+    },
+    {
+     "collectionId": "7702551958984381461",
+     "key": "recommend",
+     "pct": 1.1364
+    },
+    {
+     "collectionId": "7702551958984381461",
+     "key": "search",
+     "pct": 3.4091
+    },
+    {
+     "collectionId": "7702551958984381461",
+     "key": "other_profile",
+     "pct": 95.4545
+    },
+    {
+     "collectionId": "7702551969822692372",
+     "key": "other_profile",
+     "pct": 100.0
+    },
+    {
+     "collectionId": "7702589929452393492",
+     "key": "other_profile",
+     "pct": 100.0
+    }
+   ],
+   "end": "2026-11-24",
+   "start": "2026-11-24"
+  }
+ },
+ "source": "contract_detail"
+}

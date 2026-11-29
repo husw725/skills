@@ -1,0 +1,138 @@
+{
+ "asOf": "2026-11-26",
+ "failures": {},
+ "fallbacks": {},
+ "id": "7646995610591204360",
+ "lastAttempt": "2026-11-28T03:04:14+00:00",
+ "name": "Meu CEO Ama Minha Voz",
+ "requested": {
+  "end": "2026-11-26",
+  "start": "2026-10-28"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-11-28T03:04:20+00:00",
+   "data": [
+    {
+     "collectionId": "7654062586786403348",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    },
+    {
+     "averageDurationDate": "2026-11-26",
+     "averageDurationSeconds": 11.16,
+     "collectionId": "7649029282123682836",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    }
+   ],
+   "end": "2026-11-26",
+   "start": "2026-10-28"
+  },
+  "audience-stats": {
+   "checked": "2026-11-28T03:04:18+00:00",
+   "data": {
+    "age": {
+     "l3": 40.6018,
+     "l4": 19.9973,
+     "l5": 12.333,
+     "unknown": 27.0679
+    },
+    "gender": {
+     "female": 37.7629,
+     "gender_unknown": 25.3583,
+     "male": 36.8788
+    }
+   },
+   "end": "2026-11-26",
+   "start": "2026-10-28"
+  },
+  "traffic-added": {
+   "checked": "2026-11-28T03:04:20+00:00",
+   "data": [
+    {
+     "collectionId": "7654062586786403348",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 2
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "com": 9,
+     "fav": 185,
+     "like": 957,
+     "qv": 1
+    }
+   ],
+   "end": "2026-11-26",
+   "start": "2026-10-28"
+  },
+  "traffic-stats": {
+   "checked": "2026-11-28T03:04:20+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "other",
+     "pct": 1.2218
+    },
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 88.1166
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 0.5763
+    },
+    {
+     "collectionId": null,
+     "key": "self_profile",
+     "pct": 7.8953
+    },
+    {
+     "collectionId": null,
+     "key": "other_profile",
+     "pct": 2.1899
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "key": "other",
+     "pct": 1.2222
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "key": "search",
+     "pct": 0.5765
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "key": "other_profile",
+     "pct": 2.1561
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "key": "self_profile",
+     "pct": 7.8981
+    },
+    {
+     "collectionId": "7649029282123682836",
+     "key": "fyp",
+     "pct": 88.1471
+    },
+    {
+     "collectionId": "7654062586786403348",
+     "key": "other_profile",
+     "pct": 100.0
+    }
+   ],
+   "end": "2026-11-26",
+   "start": "2026-10-28"
+  }
+ },
+ "source": "contract_detail"
+}

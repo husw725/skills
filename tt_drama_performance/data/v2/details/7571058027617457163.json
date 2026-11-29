@@ -1,20 +1,20 @@
 {
- "asOf": "2026-11-26",
+ "asOf": "2026-11-27",
  "failures": {
   "audience-stats": "平台未返回观众画像，不按0填充"
  },
  "fallbacks": {},
  "id": "7571058027617457163",
- "lastAttempt": "2026-11-28T03:13:04+00:00",
+ "lastAttempt": "2026-11-29T03:13:34+00:00",
  "name": "Behind the Glory of the Runway",
  "requested": {
-  "end": "2026-11-26",
-  "start": "2026-10-28"
+  "end": "2026-11-27",
+  "start": "2026-10-29"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-28T03:13:20+00:00",
+   "checked": "2026-11-29T03:13:49+00:00",
    "data": [
     {
      "collectionId": "7572504198349198343",
@@ -23,8 +23,8 @@
      "region": "BR"
     },
     {
-     "averageDurationDate": "2026-11-26",
-     "averageDurationSeconds": 231.33,
+     "averageDurationDate": "2026-11-27",
+     "averageDurationSeconds": 49.0,
      "collectionId": "7377447588670264366",
      "handle": "altatvapp",
      "name": "Altatvapp",
@@ -49,11 +49,11 @@
      "region": "CA"
     }
    ],
-   "end": "2026-11-26",
-   "start": "2026-10-28"
+   "end": "2026-11-27",
+   "start": "2026-10-29"
   },
   "traffic-added": {
-   "checked": "2026-11-28T03:13:20+00:00",
+   "checked": "2026-11-29T03:13:51+00:00",
    "data": [
     {
      "collectionId": "7572081746498458679",
@@ -74,7 +74,7 @@
      "com": 0,
      "fav": 3,
      "like": 3,
-     "qv": 39
+     "qv": 36
     },
     {
      "collectionId": "7595422030091064328",
@@ -87,55 +87,60 @@
      "collectionId": "7377447588670264366",
      "com": 0,
      "fav": 3,
-     "like": 86,
-     "qv": 923
+     "like": 88,
+     "qv": 881
     }
    ],
-   "end": "2026-11-26",
-   "start": "2026-10-28"
+   "end": "2026-11-27",
+   "start": "2026-10-29"
   },
   "traffic-stats": {
-   "checked": "2026-11-28T03:13:19+00:00",
+   "checked": "2026-11-29T03:13:49+00:00",
    "data": [
     {
      "collectionId": null,
-     "key": "search",
-     "pct": 7.6145
-    },
-    {
-     "collectionId": null,
      "key": "tab",
-     "pct": 0.0532
+     "pct": 0.0537
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 2.1832
+     "pct": 2.2031
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 7.7915
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 4.4728
+     "pct": 4.5137
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 85.6763
+     "pct": 85.4379
+    },
+    {
+     "collectionId": "7377447588670264366",
+     "key": "search",
+     "pct": 0.1595
     },
     {
      "collectionId": "7377447588670264366",
      "key": "self_profile",
-     "pct": 0.4732
+     "pct": 0.4785
     },
     {
      "collectionId": "7377447588670264366",
      "key": "fyp",
-     "pct": 3.2334
+     "pct": 3.2695
     },
     {
      "collectionId": "7377447588670264366",
      "key": "other_profile",
-     "pct": 96.2934
+     "pct": 96.0925
     },
     {
      "collectionId": "7572081746498458679",
@@ -170,22 +175,22 @@
     {
      "collectionId": "7595020140685874184",
      "key": "tab",
-     "pct": 0.4386
+     "pct": 0.4444
     },
     {
      "collectionId": "7595020140685874184",
      "key": "search",
-     "pct": 1.7544
+     "pct": 1.7778
     },
     {
      "collectionId": "7595020140685874184",
      "key": "self_profile",
-     "pct": 2.6316
+     "pct": 2.6667
     },
     {
      "collectionId": "7595020140685874184",
      "key": "other_profile",
-     "pct": 95.1754
+     "pct": 95.1111
     },
     {
      "collectionId": "7595422030091064328",
@@ -203,8 +208,8 @@
      "pct": 41.018
     }
    ],
-   "end": "2026-11-26",
-   "start": "2026-10-28"
+   "end": "2026-11-27",
+   "start": "2026-10-29"
   }
  },
  "source": "contract_detail"
