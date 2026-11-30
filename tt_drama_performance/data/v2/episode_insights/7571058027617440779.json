@@ -284,7 +284,12 @@
   }
  },
  "id": "7571058027617440779",
- "lastAttempt": "2026-11-29T11:04:30+00:00",
+ "lastAttempt": "2026-11-29T15:04:22+00:00",
+ "lastError": "等待平台分集数据超时",
+ "materialError": {
+  "checked": "2026-11-29T15:04:46+00:00",
+  "reason": "Locator.click: Timeout 8000ms exceeded."
+ },
  "materials": {
   "checked": "2026-11-29T11:06:20+00:00",
   "complete": true,
@@ -2391,7 +2396,7 @@
   "total": 77
  },
  "name": "Thread of Fate",
- "pending": true,
+ "pending": false,
  "requested": {
   "end": "2026-11-27",
   "start": "2026-10-29"
