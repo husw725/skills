@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-27",
+ "asOf": "2026-11-28",
  "collectorVersion": 3,
  "failures": {
   "7574276279030140173": {
@@ -244,7 +244,12 @@
   }
  },
  "id": "7571058027617489931",
- "lastAttempt": "2026-11-29T07:06:18+00:00",
+ "lastAttempt": "2026-11-30T07:22:58+00:00",
+ "lastError": "Page.goto: Page crashed",
+ "materialError": {
+  "checked": "2026-11-30T07:22:58+00:00",
+  "reason": "Locator.count: Target crashed "
+ },
  "materials": {
   "checked": "2026-11-29T07:07:53+00:00",
   "complete": true,

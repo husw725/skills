@@ -1,20 +1,18 @@
 {
- "asOf": "2026-11-27",
- "failures": {
-  "audience-stats": "平台未返回观众画像，不按0填充"
- },
+ "asOf": "2026-11-28",
+ "failures": {},
  "fallbacks": {},
  "id": "7571058027617506315",
- "lastAttempt": "2026-11-29T03:08:59+00:00",
+ "lastAttempt": "2026-11-30T07:10:30+00:00",
  "name": "Teaching my Robot Boyfriend How to Love",
  "requested": {
-  "end": "2026-11-27",
-  "start": "2026-10-29"
+  "end": "2026-11-28",
+  "start": "2026-10-30"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-29T03:09:18+00:00",
+   "checked": "2026-11-30T07:10:39+00:00",
    "data": [
     {
      "collectionId": "7595056185670374408",
@@ -23,48 +21,48 @@
      "region": "CA"
     },
     {
-     "averageDurationDate": "2026-11-27",
-     "averageDurationSeconds": 523.0,
+     "averageDurationDate": "2026-11-28",
+     "averageDurationSeconds": 6.0,
      "collectionId": "7572412213517063186",
      "handle": "altatv_app",
      "name": "AltaTV_APP",
      "region": "BR"
     },
     {
-     "averageDurationDate": "2026-11-27",
-     "averageDurationSeconds": 56.93,
+     "averageDurationDate": "2026-11-28",
+     "averageDurationSeconds": 82.71,
      "collectionId": "7397963288400942123",
      "handle": "altatvapp",
      "name": "Altatvapp",
      "region": "US"
     },
     {
-     "averageDurationDate": "2026-11-27",
-     "averageDurationSeconds": 1.8,
+     "averageDurationDate": "2026-11-28",
+     "averageDurationSeconds": 4.29,
      "collectionId": "7595400305400091666",
      "handle": "altatvapp_shortdrama",
      "name": "altatvapp_shortdrama",
      "region": "CA"
     }
    ],
-   "end": "2026-11-27",
-   "start": "2026-10-29"
+   "end": "2026-11-28",
+   "start": "2026-10-30"
   },
   "audience-stats": {
-   "checked": "2026-11-18T07:09:16+00:00",
+   "checked": "2026-11-30T07:10:38+00:00",
    "data": {
     "age": null,
     "gender": {
-     "female": 45.5189,
-     "gender_unknown": 23.8208,
-     "male": 30.6604
+     "female": 44.3155,
+     "gender_unknown": 25.9861,
+     "male": 29.6984
     }
    },
-   "end": "2026-11-16",
-   "start": "2026-10-18"
+   "end": "2026-11-28",
+   "start": "2026-10-30"
   },
   "traffic-added": {
-   "checked": "2026-11-29T03:09:17+00:00",
+   "checked": "2026-11-30T07:10:39+00:00",
    "data": [
     {
      "collectionId": "7595056185670374408",
@@ -78,157 +76,157 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 159
+     "qv": 160
     },
     {
      "collectionId": "7595400305400091666",
      "com": 1,
      "fav": 3,
      "like": 109,
-     "qv": 466
+     "qv": 468
     },
     {
      "collectionId": "7397963288400942123",
      "com": 0,
-     "fav": 10,
-     "like": 363,
-     "qv": 1892
+     "fav": 7,
+     "like": 359,
+     "qv": 1823
     }
    ],
-   "end": "2026-11-27",
-   "start": "2026-10-29"
+   "end": "2026-11-28",
+   "start": "2026-10-30"
   },
   "traffic-stats": {
-   "checked": "2026-11-29T03:09:17+00:00",
+   "checked": "2026-11-30T07:10:39+00:00",
    "data": [
     {
      "collectionId": null,
      "key": "other",
-     "pct": 2.2014
+     "pct": 2.2284
     },
     {
      "collectionId": null,
      "key": "follow",
-     "pct": 0.743
+     "pct": 0.7521
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 8.503
+     "pct": 8.5794
     },
     {
      "collectionId": null,
      "key": "recommend",
-     "pct": 0.2752
+     "pct": 0.2507
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 0.4953
+     "pct": 0.7242
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 56.3566
+     "pct": 54.9582
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 13.6214
+     "pct": 14.3454
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 17.8041
+     "pct": 18.1616
     },
     {
      "collectionId": "7397963288400942123",
      "key": "other",
-     "pct": 2.9794
+     "pct": 3.0445
     },
     {
      "collectionId": "7397963288400942123",
      "key": "follow",
-     "pct": 0.1146
+     "pct": 0.1171
     },
     {
      "collectionId": "7397963288400942123",
      "key": "recommend",
-     "pct": 0.382
+     "pct": 0.3513
     },
     {
      "collectionId": "7397963288400942123",
      "key": "tab",
-     "pct": 0.6875
+     "pct": 1.0148
     },
     {
      "collectionId": "7397963288400942123",
      "key": "fyp",
-     "pct": 2.2154
+     "pct": 2.2639
     },
     {
      "collectionId": "7397963288400942123",
      "key": "search",
-     "pct": 8.3652
+     "pct": 9.0164
     },
     {
      "collectionId": "7397963288400942123",
      "key": "self_profile",
-     "pct": 18.5638
+     "pct": 18.9696
     },
     {
      "collectionId": "7397963288400942123",
      "key": "other_profile",
-     "pct": 66.6921
+     "pct": 65.2225
     },
     {
      "collectionId": "7572412213517063186",
      "key": "other_profile",
-     "pct": 5.9829
+     "pct": 5.9574
     },
     {
      "collectionId": "7572412213517063186",
      "key": "self_profile",
-     "pct": 23.0769
+     "pct": 23.4043
     },
     {
      "collectionId": "7572412213517063186",
      "key": "search",
-     "pct": 70.9402
+     "pct": 70.6383
     },
     {
      "collectionId": "7595400305400091666",
      "key": "other",
-     "pct": 0.2558
+     "pct": 0.2522
     },
     {
      "collectionId": "7595400305400091666",
      "key": "follow",
-     "pct": 3.0691
+     "pct": 3.0265
     },
     {
      "collectionId": "7595400305400091666",
      "key": "self_profile",
-     "pct": 13.6829
+     "pct": 13.9975
     },
     {
      "collectionId": "7595400305400091666",
      "key": "search",
-     "pct": 14.0665
+     "pct": 14.8802
     },
     {
      "collectionId": "7595400305400091666",
      "key": "fyp",
-     "pct": 32.0972
+     "pct": 31.5259
     },
     {
      "collectionId": "7595400305400091666",
      "key": "other_profile",
-     "pct": 36.8286
+     "pct": 36.3178
     }
    ],
-   "end": "2026-11-27",
-   "start": "2026-10-29"
+   "end": "2026-11-28",
+   "start": "2026-10-30"
   }
  },
  "source": "contract_detail"
