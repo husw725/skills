@@ -284,7 +284,12 @@
   }
  },
  "id": "7571058027617473547",
- "lastAttempt": "2026-11-30T03:06:02+00:00",
+ "lastAttempt": "2026-11-30T05:11:55+00:00",
+ "lastError": "Page.goto: Page crashed",
+ "materialError": {
+  "checked": "2026-11-30T05:11:55+00:00",
+  "reason": "Locator.count: Target crashed "
+ },
  "materials": {
   "checked": "2026-11-30T03:07:42+00:00",
   "complete": true,
@@ -2418,7 +2423,7 @@
   "total": 78
  },
  "name": "The Knight and the Influencer",
- "pending": true,
+ "pending": false,
  "requested": {
   "end": "2026-11-27",
   "start": "2026-10-29"
