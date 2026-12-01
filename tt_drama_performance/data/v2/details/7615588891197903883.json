@@ -1,18 +1,20 @@
 {
- "asOf": "2026-11-28",
- "failures": {},
+ "asOf": "2026-11-29",
+ "failures": {
+  "audience-stats": "平台未返回观众画像，不按0填充"
+ },
  "fallbacks": {},
  "id": "7615588891197903883",
- "lastAttempt": "2026-11-30T07:05:47+00:00",
+ "lastAttempt": "2026-12-01T03:04:38+00:00",
  "name": "Dogfather第一季",
  "requested": {
-  "end": "2026-11-28",
-  "start": "2026-10-30"
+  "end": "2026-11-29",
+  "start": "2026-10-31"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-30T07:05:52+00:00",
+   "checked": "2026-12-01T03:04:52+00:00",
    "data": [
     {
      "collectionId": "7616612191776723989",
@@ -21,8 +23,8 @@
      "region": "BR"
     },
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 23.0,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 163.0,
      "collectionId": "7616264089379099661",
      "handle": "altatvapp",
      "name": "Altatvapp",
@@ -35,8 +37,8 @@
      "region": "CA"
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "audience-stats": {
    "checked": "2026-11-30T07:05:51+00:00",
@@ -52,7 +54,7 @@
    "start": "2026-10-30"
   },
   "traffic-added": {
-   "checked": "2026-11-30T07:05:52+00:00",
+   "checked": "2026-12-01T03:04:52+00:00",
    "data": [
     {
      "collectionId": "7616612191776723989",
@@ -66,111 +68,111 @@
      "com": 0,
      "fav": 1,
      "like": 3,
-     "qv": 80
+     "qv": 78
     },
     {
      "collectionId": "7616264089379099661",
      "com": 0,
-     "fav": 2,
+     "fav": 0,
      "like": 0,
-     "qv": 505
+     "qv": 476
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-stats": {
-   "checked": "2026-11-30T07:05:52+00:00",
+   "checked": "2026-12-01T03:04:52+00:00",
    "data": [
     {
      "collectionId": null,
      "key": "other",
-     "pct": 21.7345
+     "pct": 21.3559
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 28.4797
+     "pct": 28.8136
     },
     {
      "collectionId": null,
      "key": "recommend",
-     "pct": 0.3212
+     "pct": 0.339
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 7.1734
+     "pct": 7.4576
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 1.8201
+     "pct": 1.8079
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 31.3704
+     "pct": 30.9605
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 9.1006
+     "pct": 9.2655
     },
     {
      "collectionId": "7616250072149562375",
      "key": "recommend",
-     "pct": 2.7027
+     "pct": 2.7778
     },
     {
      "collectionId": "7616250072149562375",
      "key": "self_profile",
-     "pct": 2.7027
+     "pct": 2.7778
     },
     {
      "collectionId": "7616250072149562375",
      "key": "search",
-     "pct": 4.5045
+     "pct": 4.6296
     },
     {
      "collectionId": "7616250072149562375",
      "key": "other_profile",
-     "pct": 36.9369
+     "pct": 35.1852
     },
     {
      "collectionId": "7616250072149562375",
      "key": "fyp",
-     "pct": 53.1532
+     "pct": 54.6296
     },
     {
      "collectionId": "7616264089379099661",
      "key": "other",
-     "pct": 26.1261
+     "pct": 25.855
     },
     {
      "collectionId": "7616264089379099661",
      "key": "fyp",
-     "pct": 1.0296
+     "pct": 0.9576
     },
     {
      "collectionId": "7616264089379099661",
      "key": "other_profile",
-     "pct": 1.287
+     "pct": 1.368
     },
     {
      "collectionId": "7616264089379099661",
      "key": "self_profile",
-     "pct": 1.6731
+     "pct": 1.6416
     },
     {
      "collectionId": "7616264089379099661",
      "key": "tab",
-     "pct": 34.2342
+     "pct": 34.8837
     },
     {
      "collectionId": "7616264089379099661",
      "key": "search",
-     "pct": 35.6499
+     "pct": 35.2941
     },
     {
      "collectionId": "7616612191776723989",
@@ -188,8 +190,8 @@
      "pct": 73.913
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   }
  },
  "source": "contract_detail"

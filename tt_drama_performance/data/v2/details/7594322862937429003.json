@@ -1,74 +1,74 @@
 {
- "asOf": "2026-11-28",
+ "asOf": "2026-11-29",
  "failures": {},
  "fallbacks": {},
  "id": "7594322862937429003",
- "lastAttempt": "2026-11-30T07:06:08+00:00",
+ "lastAttempt": "2026-12-01T03:05:03+00:00",
  "name": "Revenge of the Wedding Planner",
  "requested": {
-  "end": "2026-11-28",
-  "start": "2026-10-30"
+  "end": "2026-11-29",
+  "start": "2026-10-31"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-30T07:06:16+00:00",
+   "checked": "2026-12-01T03:05:08+00:00",
    "data": [
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 1.4,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 1.5,
      "collectionId": "7594344374172062775",
      "handle": "altatvapp",
      "name": "Altatvapp",
      "region": "US"
     },
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 1.0,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 19.75,
      "collectionId": "7594387633779037191",
      "handle": "altatv_app",
      "name": "AltaTV_APP",
      "region": "BR"
     },
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 59.45,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 46.34,
      "collectionId": "7595516031528031240",
      "handle": "altatvapp_shortdrama",
      "name": "altatvapp_shortdrama",
      "region": "CA"
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "audience-stats": {
-   "checked": "2026-11-30T07:06:15+00:00",
+   "checked": "2026-12-01T03:05:07+00:00",
    "data": {
     "age": {
-     "l3": 21.0705,
-     "l4": 29.5163,
-     "l5": 31.6003,
-     "unknown": 17.8129
+     "l3": 21.0674,
+     "l4": 29.5984,
+     "l5": 31.547,
+     "unknown": 17.7871
     },
     "gender": {
-     "female": 71.3509,
-     "gender_unknown": 12.4103,
-     "male": 16.2389
+     "female": 71.3595,
+     "gender_unknown": 12.4893,
+     "male": 16.1512
     }
    },
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-added": {
-   "checked": "2026-11-30T07:06:16+00:00",
+   "checked": "2026-12-01T03:05:08+00:00",
    "data": [
     {
      "collectionId": "7594387633779037191",
      "com": 0,
-     "fav": 2,
+     "fav": 3,
      "like": 1,
-     "qv": 203
+     "qv": 208
     },
     {
      "collectionId": "7594344374172062775",
@@ -80,150 +80,145 @@
     {
      "collectionId": "7595516031528031240",
      "com": 0,
-     "fav": 246,
-     "like": 317,
-     "qv": 10465
+     "fav": 244,
+     "like": 315,
+     "qv": 10429
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-stats": {
-   "checked": "2026-11-30T07:06:17+00:00",
+   "checked": "2026-12-01T03:05:08+00:00",
    "data": [
     {
      "collectionId": null,
      "key": "follow",
-     "pct": 0.8245
+     "pct": 0.8227
+    },
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 66.9232
     },
     {
      "collectionId": null,
      "key": "other",
-     "pct": 0.2891
+     "pct": 0.2972
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 10.665
+     "pct": 10.4028
     },
     {
      "collectionId": null,
      "key": "recommend",
-     "pct": 1.0547
+     "pct": 1.0456
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 0.1927
-    },
-    {
-     "collectionId": null,
-     "key": "fyp",
-     "pct": 66.7684
+     "pct": 0.1911
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 2.7733
+     "pct": 2.8767
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 17.4323
+     "pct": 17.4407
     },
     {
      "collectionId": "7594344374172062775",
      "key": "other",
-     "pct": 0.641
-    },
-    {
-     "collectionId": "7594344374172062775",
-     "key": "fyp",
-     "pct": 0.3205
+     "pct": 0.6515
     },
     {
      "collectionId": "7594344374172062775",
      "key": "tab",
-     "pct": 1.6026
+     "pct": 1.6287
     },
     {
      "collectionId": "7594344374172062775",
      "key": "self_profile",
-     "pct": 21.7949
+     "pct": 22.1498
     },
     {
      "collectionId": "7594344374172062775",
      "key": "search",
-     "pct": 75.641
+     "pct": 75.57
     },
     {
      "collectionId": "7594387633779037191",
      "key": "other",
-     "pct": 1.2146
+     "pct": 1.9305
     },
     {
      "collectionId": "7594387633779037191",
      "key": "fyp",
-     "pct": 1.2146
+     "pct": 1.5444
     },
     {
      "collectionId": "7594387633779037191",
      "key": "search",
-     "pct": 3.6437
+     "pct": 3.4749
     },
     {
      "collectionId": "7594387633779037191",
      "key": "other_profile",
-     "pct": 14.5749
+     "pct": 13.8996
     },
     {
      "collectionId": "7594387633779037191",
      "key": "self_profile",
-     "pct": 79.3522
+     "pct": 79.1506
     },
     {
      "collectionId": "7595516031528031240",
      "key": "other",
-     "pct": 0.2704
+     "pct": 0.2681
     },
     {
      "collectionId": "7595516031528031240",
      "key": "tab",
-     "pct": 0.1711
+     "pct": 0.1696
     },
     {
      "collectionId": "7595516031528031240",
      "key": "follow",
-     "pct": 0.8499
+     "pct": 0.8482
     },
     {
      "collectionId": "7595516031528031240",
      "key": "recommend",
-     "pct": 1.0873
+     "pct": 1.078
     },
     {
      "collectionId": "7595516031528031240",
      "key": "search",
-     "pct": 1.5067
+     "pct": 1.6471
     },
     {
      "collectionId": "7595516031528031240",
      "key": "other_profile",
-     "pct": 10.7953
+     "pct": 10.528
     },
     {
      "collectionId": "7595516031528031240",
      "key": "self_profile",
-     "pct": 16.5131
+     "pct": 16.487
     },
     {
      "collectionId": "7595516031528031240",
      "key": "fyp",
-     "pct": 68.8062
+     "pct": 68.974
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   }
  },
  "source": "contract_detail"
