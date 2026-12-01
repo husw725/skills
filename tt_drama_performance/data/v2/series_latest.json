@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T07:04:02+00:00",
+ "checked": "2026-12-01T11:02:07+00:00",
  "failureChecks": {
   "7571058027617440779": "2026-11-30T13:13:45+00:00",
   "7571058027617457163": "2026-11-30T13:13:45+00:00",
@@ -37,8 +37,7 @@
   "7665723308968809493": "2026-11-30T13:13:44+00:00",
   "7667837767635932176": "2026-11-30T13:13:44+00:00",
   "7673332056360801301": "2026-11-30T13:13:44+00:00",
-  "7675985978523554836": "2026-11-30T13:13:44+00:00",
-  "7678222989317542928": "2026-11-30T09:13:43+00:00"
+  "7675985978523554836": "2026-11-30T13:13:44+00:00"
  },
  "failures": {
   "7571058027617440779": "Page.goto: Page crashed\nCall log:\n  - navigating to \"https://www.tiktokdramacenter.com/series/7571058027617440779/performance/core\", waiting until \"domcontentloaded\"\n",
@@ -77,11 +76,10 @@
   "7665723308968809493": "Page.goto: Page crashed\nCall log:\n  - navigating to \"https://www.tiktokdramacenter.com/series/7665723308968809493/performance/core\", waiting until \"domcontentloaded\"\n",
   "7667837767635932176": "Page.goto: Page crashed\nCall log:\n  - navigating to \"https://www.tiktokdramacenter.com/series/7667837767635932176/performance/core\", waiting until \"domcontentloaded\"\n",
   "7673332056360801301": "Page.goto: Page crashed\nCall log:\n  - navigating to \"https://www.tiktokdramacenter.com/series/7673332056360801301/performance/core\", waiting until \"domcontentloaded\"\n",
-  "7675985978523554836": "Locator.wait_for: Page crashed\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Switch drama\", exact=True) to be visible\n",
-  "7678222989317542928": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Date range\")\n"
+  "7675985978523554836": "Locator.wait_for: Page crashed\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Switch drama\", exact=True) to be visible\n"
  },
  "requestedStart": "2026-03-01",
- "saved": 6,
+ "saved": 7,
  "schema": 2,
  "source": "contract_chart",
  "titles": 44
