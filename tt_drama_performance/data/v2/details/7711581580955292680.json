@@ -1,12 +1,11 @@
 {
  "asOf": "2026-11-29",
  "failures": {
-  "accounts": "Response.json: Protocol error (Network.getResponseBody): No resource with given identifier found",
-  "audience-stats": "平台不允许选择 2026-10-31"
+  "audience-stats": "平台未返回观众画像，不按0填充"
  },
  "fallbacks": {},
  "id": "7711581580955292680",
- "lastAttempt": "2026-12-01T03:01:16+00:00",
+ "lastAttempt": "2026-12-02T03:01:22+00:00",
  "name": "The Serpent King’s Deadly Virgin Bride",
  "requested": {
   "end": "2026-11-29",
@@ -15,22 +14,22 @@
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-30T07:02:00+00:00",
+   "checked": "2026-12-02T03:02:01+00:00",
    "data": [
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 60.15,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 54.71,
      "collectionId": "7712017443023164436",
      "handle": "altatvapp_shortdrama",
      "name": "altatvapp_shortdrama",
      "region": "CA"
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-added": {
-   "checked": "2026-12-01T03:01:48+00:00",
+   "checked": "2026-12-02T03:02:01+00:00",
    "data": [
     {
      "collectionId": "7712017443023164436",
@@ -44,7 +43,7 @@
    "start": "2026-10-31"
   },
   "traffic-stats": {
-   "checked": "2026-12-01T03:01:48+00:00",
+   "checked": "2026-12-02T03:02:01+00:00",
    "data": [
     {
      "collectionId": null,

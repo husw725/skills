@@ -1,132 +1,134 @@
 {
  "asOf": "2026-11-29",
- "failures": {
-  "page": "Page.goto: Page crashed"
- },
+ "failures": {},
  "fallbacks": {},
  "id": "7627885602473661456",
- "lastAttempt": "2026-12-01T03:10:18+00:00",
+ "lastAttempt": "2026-12-02T03:15:47+00:00",
  "name": "Revenge of the Abandoned Heiress",
+ "requested": {
+  "end": "2026-11-29",
+  "start": "2026-10-31"
+ },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-11-30T07:17:36+00:00",
+   "checked": "2026-12-02T03:15:53+00:00",
    "data": [
     {
-     "averageDurationDate": "2026-11-28",
-     "averageDurationSeconds": 1549.88,
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 604.0,
      "collectionId": "7375270117237756971",
      "handle": "altatvapp",
      "name": "Altatvapp",
      "region": "US"
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "audience-stats": {
-   "checked": "2026-11-30T07:17:35+00:00",
+   "checked": "2026-12-02T03:15:52+00:00",
    "data": {
     "age": null,
     "gender": {
-     "female": 44.0,
-     "gender_unknown": 28.6667,
-     "male": 27.3333
+     "female": 44.5476,
+     "gender_unknown": 28.5383,
+     "male": 26.9142
     }
    },
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-added": {
-   "checked": "2026-11-30T07:17:36+00:00",
+   "checked": "2026-12-02T03:15:53+00:00",
    "data": [
     {
      "collectionId": "7375270117237756971",
      "com": 4,
      "fav": 29,
-     "like": 136,
-     "qv": 5145
+     "like": 130,
+     "qv": 4787
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   },
   "traffic-stats": {
-   "checked": "2026-11-30T07:17:38+00:00",
+   "checked": "2026-12-02T03:15:53+00:00",
    "data": [
     {
      "collectionId": null,
      "key": "other",
-     "pct": 0.2983
+     "pct": 0.3123
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 0.8171
+     "pct": 0.8284
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 1.5305
+     "pct": 1.2629
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 9.4812
+     "pct": 9.1391
     },
     {
      "collectionId": null,
      "key": "recommend",
-     "pct": 12.3606
+     "pct": 11.7599
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 14.9935
+     "pct": 15.3585
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 60.5188
+     "pct": 61.3389
     },
     {
      "collectionId": "7375270117237756971",
      "key": "other",
-     "pct": 0.2983
+     "pct": 0.3123
     },
     {
      "collectionId": "7375270117237756971",
      "key": "fyp",
-     "pct": 0.8171
+     "pct": 0.8284
     },
     {
      "collectionId": "7375270117237756971",
      "key": "tab",
-     "pct": 1.5305
+     "pct": 1.2629
     },
     {
      "collectionId": "7375270117237756971",
      "key": "self_profile",
-     "pct": 9.4812
+     "pct": 9.1391
     },
     {
      "collectionId": "7375270117237756971",
      "key": "recommend",
-     "pct": 12.3606
+     "pct": 11.7599
     },
     {
      "collectionId": "7375270117237756971",
      "key": "search",
-     "pct": 14.9935
+     "pct": 15.3585
     },
     {
      "collectionId": "7375270117237756971",
      "key": "other_profile",
-     "pct": 60.5188
+     "pct": 61.3389
     }
    ],
-   "end": "2026-11-28",
-   "start": "2026-10-30"
+   "end": "2026-11-29",
+   "start": "2026-10-31"
   }
  },
  "source": "contract_detail"
