@@ -1,0 +1,158 @@
+{
+ "asOf": "2026-11-29",
+ "failures": {},
+ "fallbacks": {},
+ "id": "7652270026233287688",
+ "lastAttempt": "2026-12-02T03:04:08+00:00",
+ "name": "Meu Ama Minha Voz",
+ "requested": {
+  "end": "2026-11-29",
+  "start": "2026-10-31"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-12-02T03:04:13+00:00",
+   "data": [
+    {
+     "collectionId": "7655537016091841554",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    },
+    {
+     "averageDurationDate": "2026-11-29",
+     "averageDurationSeconds": 11.85,
+     "collectionId": "7652564872387073045",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    }
+   ],
+   "end": "2026-11-29",
+   "start": "2026-10-31"
+  },
+  "audience-stats": {
+   "checked": "2026-12-02T03:04:12+00:00",
+   "data": {
+    "age": {
+     "l3": 34.888,
+     "l4": 20.4792,
+     "l5": 11.6516,
+     "unknown": 32.9813
+    },
+    "gender": {
+     "female": 56.3231,
+     "gender_unknown": 19.9121,
+     "male": 23.7648
+    }
+   },
+   "end": "2026-11-29",
+   "start": "2026-10-31"
+  },
+  "traffic-added": {
+   "checked": "2026-12-02T03:04:13+00:00",
+   "data": [
+    {
+     "collectionId": "7655537016091841554",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 9
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "com": 429,
+     "fav": 8705,
+     "like": 102640,
+     "qv": 3280
+    }
+   ],
+   "end": "2026-11-29",
+   "start": "2026-10-31"
+  },
+  "traffic-stats": {
+   "checked": "2026-12-02T03:04:13+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "follow",
+     "pct": 0.0339
+    },
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 89.0641
+    },
+    {
+     "collectionId": null,
+     "key": "other",
+     "pct": 0.3649
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 2.3089
+    },
+    {
+     "collectionId": null,
+     "key": "self_profile",
+     "pct": 6.2571
+    },
+    {
+     "collectionId": null,
+     "key": "tab",
+     "pct": 0.0067
+    },
+    {
+     "collectionId": null,
+     "key": "other_profile",
+     "pct": 1.9644
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "other",
+     "pct": 0.3649
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "tab",
+     "pct": 0.0067
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "follow",
+     "pct": 0.0339
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "other_profile",
+     "pct": 1.9629
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "search",
+     "pct": 2.3089
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "self_profile",
+     "pct": 6.2572
+    },
+    {
+     "collectionId": "7652564872387073045",
+     "key": "fyp",
+     "pct": 89.0655
+    },
+    {
+     "collectionId": "7655537016091841554",
+     "key": "other_profile",
+     "pct": 100.0
+    }
+   ],
+   "end": "2026-11-29",
+   "start": "2026-10-31"
+  }
+ },
+ "source": "contract_detail"
+}
