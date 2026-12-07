@@ -1,0 +1,205 @@
+{
+ "asOf": "2026-12-01",
+ "failures": {},
+ "fallbacks": {},
+ "id": "7646307259500450824",
+ "lastAttempt": "2026-12-03T07:04:12+00:00",
+ "name": "My CEO Loves Voice",
+ "requested": {
+  "end": "2026-12-01",
+  "start": "2026-11-02"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-12-03T07:04:19+00:00",
+   "data": [
+    {
+     "averageDurationDate": "2026-12-01",
+     "averageDurationSeconds": 53.56,
+     "collectionId": "7646605226837890068",
+     "handle": "altatvapp_shortdrama",
+     "name": "altatvapp_shortdrama",
+     "region": "CA"
+    },
+    {
+     "averageDurationDate": "2026-12-01",
+     "averageDurationSeconds": 42.33,
+     "collectionId": "7650035975669928978",
+     "handle": "altatvapp",
+     "name": "Altatvapp",
+     "region": "US"
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "audience-stats": {
+   "checked": "2026-12-03T07:04:17+00:00",
+   "data": {
+    "age": {
+     "l3": 38.4517,
+     "l4": 12.9612,
+     "l5": 9.9256,
+     "unknown": 38.6616
+    },
+    "gender": {
+     "female": 49.7508,
+     "gender_unknown": 18.4397,
+     "male": 31.8095
+    }
+   },
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "traffic-added": {
+   "checked": "2026-12-03T07:04:18+00:00",
+   "data": [
+    {
+     "collectionId": "7646605226837890068",
+     "com": 0,
+     "fav": 465,
+     "like": 510,
+     "qv": 14327
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "com": 36,
+     "fav": 1494,
+     "like": 3249,
+     "qv": 98122
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "traffic-stats": {
+   "checked": "2026-12-03T07:04:18+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "other",
+     "pct": 0.4243
+    },
+    {
+     "collectionId": null,
+     "key": "follow",
+     "pct": 0.0648
+    },
+    {
+     "collectionId": null,
+     "key": "tab",
+     "pct": 0.0993
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 0.3916
+    },
+    {
+     "collectionId": null,
+     "key": "recommend",
+     "pct": 0.4856
+    },
+    {
+     "collectionId": null,
+     "key": "other_profile",
+     "pct": 2.4794
+    },
+    {
+     "collectionId": null,
+     "key": "self_profile",
+     "pct": 5.2132
+    },
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 90.8418
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "other",
+     "pct": 0.097
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "follow",
+     "pct": 0.2893
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "tab",
+     "pct": 0.321
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "search",
+     "pct": 0.8131
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "recommend",
+     "pct": 2.9808
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "other_profile",
+     "pct": 4.1096
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "self_profile",
+     "pct": 15.6516
+    },
+    {
+     "collectionId": "7646605226837890068",
+     "key": "fyp",
+     "pct": 75.7377
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "other",
+     "pct": 0.4576
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "follow",
+     "pct": 0.0419
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "tab",
+     "pct": 0.0767
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "recommend",
+     "pct": 0.2313
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "search",
+     "pct": 0.3487
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "other_profile",
+     "pct": 2.3133
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "self_profile",
+     "pct": 4.1495
+    },
+    {
+     "collectionId": "7650035975669928978",
+     "key": "fyp",
+     "pct": 92.381
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  }
+ },
+ "source": "contract_detail"
+}

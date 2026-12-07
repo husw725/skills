@@ -1,0 +1,125 @@
+{
+ "asOf": "2026-12-01",
+ "failures": {},
+ "fallbacks": {},
+ "id": "7711581580955276296",
+ "lastAttempt": "2026-12-04T07:01:25+00:00",
+ "name": "Rise of the Cosmic Ice King",
+ "requested": {
+  "end": "2026-12-01",
+  "start": "2026-11-02"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-12-04T07:01:31+00:00",
+   "data": [
+    {
+     "averageDurationDate": "2026-12-01",
+     "averageDurationSeconds": 6.48,
+     "collectionId": "7714313478089200692",
+     "handle": "altatvapp_shortdrama",
+     "name": "altatvapp_shortdrama",
+     "region": "CA"
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "audience-stats": {
+   "checked": "2026-12-04T07:01:30+00:00",
+   "data": {
+    "age": null,
+    "gender": {
+     "female": 36.1679,
+     "gender_unknown": 36.7061,
+     "male": 27.1259
+    }
+   },
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "traffic-added": {
+   "checked": "2026-12-04T07:01:32+00:00",
+   "data": [
+    {
+     "collectionId": "7714313478089200692",
+     "com": 0,
+     "fav": 1,
+     "like": 2,
+     "qv": 86
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  },
+  "traffic-stats": {
+   "checked": "2026-12-04T07:01:31+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "other",
+     "pct": 2.5316
+    },
+    {
+     "collectionId": null,
+     "key": "self_profile",
+     "pct": 0.0844
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 0.3376
+    },
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 6.5823
+    },
+    {
+     "collectionId": null,
+     "key": "tab",
+     "pct": 19.8312
+    },
+    {
+     "collectionId": null,
+     "key": "recommend",
+     "pct": 70.6329
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "other",
+     "pct": 2.5316
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "self_profile",
+     "pct": 0.0844
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "search",
+     "pct": 0.3376
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "fyp",
+     "pct": 6.5823
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "tab",
+     "pct": 19.8312
+    },
+    {
+     "collectionId": "7714313478089200692",
+     "key": "recommend",
+     "pct": 70.6329
+    }
+   ],
+   "end": "2026-12-01",
+   "start": "2026-11-02"
+  }
+ },
+ "source": "contract_detail"
+}

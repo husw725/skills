@@ -1,17 +1,13 @@
 {
- "asOf": "2026-12-01",
+ "asOf": "2026-12-05",
  "collectorVersion": 3,
  "failures": {},
  "id": "7680756203446031377",
- "lastAttempt": "2026-12-07T03:07:09+00:00",
- "materialError": {
-  "checked": "2026-12-07T03:07:26+00:00",
-  "reason": "素材本轮统计缺失，保留上次同源快照"
- },
+ "lastAttempt": "2026-12-07T11:43:16+00:00",
  "materials": {
-  "checked": "2026-12-03T07:31:09+00:00",
+  "checked": "2026-12-07T11:43:57+00:00",
   "complete": true,
-  "end": "2026-12-01",
+  "end": "2026-12-05",
   "rows": [
    {
     "account": {
@@ -229,7 +225,7 @@
     },
     "clicks": 0,
     "durationSeconds": 186.805,
-    "impressions": 19,
+    "impressions": 20,
     "itemId": "7709820676927917326",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -242,7 +238,7 @@
     },
     "clicks": 0,
     "durationSeconds": 179.305,
-    "impressions": 7,
+    "impressions": 8,
     "itemId": "7709820664349347086",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -528,7 +524,7 @@
     },
     "clicks": 0,
     "durationSeconds": 117.401,
-    "impressions": 8,
+    "impressions": 9,
     "itemId": "7709820720385133855",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1009,7 +1005,7 @@
     },
     "clicks": 14,
     "durationSeconds": 179.305,
-    "impressions": 147,
+    "impressions": 149,
     "itemId": "7709806847577918740",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1022,7 +1018,7 @@
     },
     "clicks": 0,
     "durationSeconds": 225.234,
-    "impressions": 67,
+    "impressions": 68,
     "itemId": "7709806839575121172",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1113,7 +1109,7 @@
     },
     "clicks": 0,
     "durationSeconds": 257.603,
-    "impressions": 14,
+    "impressions": 15,
     "itemId": "7709806844985888020",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1126,7 +1122,7 @@
     },
     "clicks": 0,
     "durationSeconds": 234.848,
-    "impressions": 5,
+    "impressions": 6,
     "itemId": "7709806847582014740",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1152,7 +1148,7 @@
     },
     "clicks": 3,
     "durationSeconds": 110.922,
-    "impressions": 14,
+    "impressions": 16,
     "itemId": "7709806841588452660",
     "published": "2026-11-19",
     "title": "The Count of Monte Cristo"
@@ -1366,13 +1362,13 @@
     "title": "The Count of Monte Cristo"
    }
   ],
-  "start": "2026-11-02",
+  "start": "2026-11-06",
   "statsPartial": true,
   "statsRows": 98,
   "total": 104
  },
  "metrics": {
-  "checked": "2026-12-07T03:07:14+00:00",
+  "checked": "2026-12-07T11:43:29+00:00",
   "complete": true,
   "cursors": [
    0,
@@ -1380,27 +1376,27 @@
    20,
    30
   ],
-  "end": "2026-12-01",
+  "end": "2026-12-05",
   "rows": [
    {
     "added": {
      "com": 1,
-     "fav": 4,
+     "fav": 6,
      "like": 9,
-     "qv": 459
+     "qv": 441
     },
-    "clicks": 43898,
+    "clicks": 50348,
     "cumulative": {
      "com": 2,
      "fav": 68,
      "like": 128,
-     "qv": 4011
+     "qv": 4012
     },
-    "durationSeconds": 20.63,
+    "durationSeconds": 20.59,
     "episode": 1,
-    "finishRate": 0.008224,
+    "finishRate": 0.007585,
     "highlight": false,
-    "impressions": 905626,
+    "impressions": 1036414,
     "itemId": "7687818963564104961",
     "itemIds": [
      "7684168421633838353",
@@ -1420,21 +1416,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 3,
-     "qv": 234
+     "like": 4,
+     "qv": 223
     },
-    "clicks": 566,
+    "clicks": 4115,
     "cumulative": {
      "com": 0,
      "fav": 10,
      "like": 44,
-     "qv": 2540
+     "qv": 2546
     },
-    "durationSeconds": 10.19,
+    "durationSeconds": 17.93,
     "episode": 2,
-    "finishRate": 0.0192,
+    "finishRate": 0.077311,
     "highlight": false,
-    "impressions": 5768,
+    "impressions": 73775,
     "itemId": "7687818976637766913",
     "itemIds": [
      "7684168723774639376",
@@ -1454,21 +1450,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 4,
-     "qv": 192
+     "like": 6,
+     "qv": 178
     },
-    "clicks": 2238,
+    "clicks": 3333,
     "cumulative": {
      "com": 0,
      "fav": 2,
      "like": 25,
      "qv": 2029
     },
-    "durationSeconds": 19.68,
+    "durationSeconds": 20.96,
     "episode": 3,
-    "finishRate": 0.118066,
+    "finishRate": 0.106378,
     "highlight": false,
-    "impressions": 44041,
+    "impressions": 69864,
     "itemId": "7687818991884045569",
     "itemIds": [
      "7684168313936596241",
@@ -1489,20 +1485,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 154
+     "qv": 141
     },
-    "clicks": 235,
+    "clicks": 2818,
     "cumulative": {
      "com": 0,
      "fav": 3,
      "like": 21,
-     "qv": 1640
+     "qv": 1643
     },
-    "durationSeconds": 8.34,
+    "durationSeconds": 13.49,
     "episode": 4,
-    "finishRate": 0.061776,
+    "finishRate": 0.125681,
     "highlight": false,
-    "impressions": 1960,
+    "impressions": 38002,
     "itemId": "7687818963564137729",
     "itemIds": [
      "7684168504576183568",
@@ -1523,20 +1519,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 118
+     "qv": 112
     },
-    "clicks": 23,
+    "clicks": 2435,
     "cumulative": {
      "com": 0,
      "fav": 5,
      "like": 30,
-     "qv": 1462
+     "qv": 1465
     },
-    "durationSeconds": 16.61,
+    "durationSeconds": 16.67,
     "episode": 5,
-    "finishRate": null,
+    "finishRate": 0.1493,
     "highlight": false,
-    "impressions": 382,
+    "impressions": 40594,
     "itemId": "7687818974591012113",
     "itemIds": [
      "7684168715952327953",
@@ -1556,21 +1552,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 2,
-     "qv": 115
+     "like": 3,
+     "qv": 109
     },
-    "clicks": 173,
+    "clicks": 4863,
     "cumulative": {
      "com": 0,
      "fav": 4,
      "like": 36,
-     "qv": 1537
+     "qv": 1540
     },
-    "durationSeconds": 9.55,
+    "durationSeconds": 19.82,
     "episode": 6,
-    "finishRate": 0.05,
+    "finishRate": 0.083027,
     "highlight": false,
-    "impressions": 1652,
+    "impressions": 96395,
     "itemId": "7687818980253240592",
     "itemIds": [
      "7684168324120415505",
@@ -1589,22 +1585,22 @@
    {
     "added": {
      "com": 1,
-     "fav": 0,
-     "like": 1,
-     "qv": 111
+     "fav": 4,
+     "like": 11,
+     "qv": 151
     },
-    "clicks": 230,
+    "clicks": 3842,
     "cumulative": {
      "com": 1,
      "fav": 8,
      "like": 37,
-     "qv": 1486
+     "qv": 1493
     },
-    "durationSeconds": 6.97,
+    "durationSeconds": 16.91,
     "episode": 7,
-    "finishRate": 0.051587,
+    "finishRate": 0.092633,
     "highlight": false,
-    "impressions": 1602,
+    "impressions": 64965,
     "itemId": "7687818993738075409",
     "itemIds": [
      "7684168470216428801",
@@ -1623,22 +1619,22 @@
    {
     "added": {
      "com": 0,
-     "fav": 0,
-     "like": 3,
-     "qv": 108
+     "fav": 3,
+     "like": 8,
+     "qv": 195
     },
-    "clicks": 110,
+    "clicks": 3374,
     "cumulative": {
      "com": 0,
      "fav": 12,
      "like": 39,
-     "qv": 1511
+     "qv": 1513
     },
-    "durationSeconds": 7.82,
+    "durationSeconds": 19.08,
     "episode": 8,
-    "finishRate": 0.053571,
+    "finishRate": 0.117438,
     "highlight": false,
-    "impressions": 860,
+    "impressions": 64363,
     "itemId": "7687818960812789008",
     "itemIds": [
      "7684168597580598529",
@@ -1658,21 +1654,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 4,
-     "qv": 107
+     "like": 3,
+     "qv": 137
     },
-    "clicks": 469,
+    "clicks": 2189,
     "cumulative": {
      "com": 0,
      "fav": 5,
      "like": 38,
-     "qv": 1490
+     "qv": 1492
     },
-    "durationSeconds": 25.77,
+    "durationSeconds": 27.52,
     "episode": 9,
-    "finishRate": 0.172662,
+    "finishRate": 0.206205,
     "highlight": false,
-    "impressions": 12085,
+    "impressions": 60245,
     "itemId": "7687818997768752401",
     "itemIds": [
      "7684168590412533009",
@@ -1691,22 +1687,22 @@
    {
     "added": {
      "com": 0,
-     "fav": 1,
-     "like": 45,
-     "qv": 368
+     "fav": 4,
+     "like": 38,
+     "qv": 374
     },
-    "clicks": 94,
+    "clicks": 85333,
     "cumulative": {
      "com": 8,
      "fav": 138,
-     "like": 745,
-     "qv": 6097
+     "like": 746,
+     "qv": 6109
     },
-    "durationSeconds": 49.35,
+    "durationSeconds": 28.82,
     "episode": 10,
-    "finishRate": 0.204918,
+    "finishRate": 0.073789,
     "highlight": false,
-    "impressions": 4639,
+    "impressions": 2459410,
     "itemId": "7687818992169291009",
     "itemIds": [
      "7684168623014808833",
@@ -1726,21 +1722,21 @@
     "added": {
      "com": 2,
      "fav": 0,
-     "like": 6,
-     "qv": 306
+     "like": 5,
+     "qv": 308
     },
-    "clicks": 222,
+    "clicks": 5336,
     "cumulative": {
      "com": 5,
      "fav": 5,
      "like": 89,
-     "qv": 5189
+     "qv": 5199
     },
-    "durationSeconds": 14.89,
+    "durationSeconds": 27.25,
     "episode": 11,
-    "finishRate": 0.142308,
+    "finishRate": 0.296207,
     "highlight": false,
-    "impressions": 3305,
+    "impressions": 145396,
     "itemId": "7687818973374582017",
     "itemIds": [
      "7684168608636767489",
@@ -1761,20 +1757,20 @@
      "com": 0,
      "fav": 0,
      "like": 4,
-     "qv": 265
+     "qv": 253
     },
-    "clicks": 6,
+    "clicks": 4998,
     "cumulative": {
      "com": 0,
      "fav": 18,
      "like": 85,
-     "qv": 4571
+     "qv": 4581
     },
-    "durationSeconds": 61.17,
+    "durationSeconds": 31.5,
     "episode": 12,
-    "finishRate": null,
+    "finishRate": 0.294964,
     "highlight": false,
-    "impressions": 367,
+    "impressions": 157458,
     "itemId": "7687818984195902736",
     "itemIds": [
      "7684168730581978384",
@@ -1794,21 +1790,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 1,
-     "qv": 231
+     "like": 0,
+     "qv": 217
     },
-    "clicks": 496,
+    "clicks": 4179,
     "cumulative": {
      "com": 0,
      "fav": 9,
      "like": 64,
-     "qv": 3939
+     "qv": 3947
     },
-    "durationSeconds": 23.16,
+    "durationSeconds": 29.77,
     "episode": 13,
-    "finishRate": 0.198165,
+    "finishRate": 0.355823,
     "highlight": false,
-    "impressions": 11486,
+    "impressions": 124402,
     "itemId": "7687818973718662416",
     "itemIds": [
      "7684168605063236865",
@@ -1829,20 +1825,20 @@
      "com": 0,
      "fav": 1,
      "like": 1,
-     "qv": 181
+     "qv": 167
     },
-    "clicks": 170,
+    "clicks": 3987,
     "cumulative": {
      "com": 0,
      "fav": 13,
      "like": 64,
-     "qv": 3387
+     "qv": 3393
     },
-    "durationSeconds": 30.24,
+    "durationSeconds": 38.07,
     "episode": 14,
-    "finishRate": 0.039326,
+    "finishRate": 0.319208,
     "highlight": false,
-    "impressions": 5140,
+    "impressions": 151791,
     "itemId": "7687819002541788433",
     "itemIds": [
      "7684168734503619857",
@@ -1863,20 +1859,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 158
+     "qv": 147
     },
-    "clicks": 118,
+    "clicks": 3549,
     "cumulative": {
      "com": 1,
      "fav": 5,
      "like": 58,
-     "qv": 2991
+     "qv": 2995
     },
-    "durationSeconds": 7.62,
+    "durationSeconds": 47.34,
     "episode": 15,
-    "finishRate": 0.015504,
+    "finishRate": 0.344479,
     "highlight": false,
-    "impressions": 899,
+    "impressions": 168008,
     "itemId": "7687818964965133569",
     "itemIds": [
      "7684168742317591809",
@@ -1897,20 +1893,20 @@
      "com": 0,
      "fav": 0,
      "like": 0,
-     "qv": 132
+     "qv": 127
     },
-    "clicks": 18,
+    "clicks": 3049,
     "cumulative": {
      "com": 0,
      "fav": 2,
      "like": 34,
-     "qv": 2714
+     "qv": 2718
     },
-    "durationSeconds": 27.44,
+    "durationSeconds": 32.29,
     "episode": 16,
-    "finishRate": null,
+    "finishRate": 0.358055,
     "highlight": false,
-    "impressions": 494,
+    "impressions": 98461,
     "itemId": "7687818952361250065",
     "itemIds": [
      "7684168567520087297",
@@ -1931,20 +1927,20 @@
      "com": 0,
      "fav": 0,
      "like": 0,
-     "qv": 119
+     "qv": 114
     },
-    "clicks": 84,
+    "clicks": 2770,
     "cumulative": {
      "com": 0,
      "fav": 5,
      "like": 28,
-     "qv": 2441
+     "qv": 2443
     },
-    "durationSeconds": 2.89,
+    "durationSeconds": 39.64,
     "episode": 17,
-    "finishRate": null,
+    "finishRate": 0.372542,
     "highlight": false,
-    "impressions": 243,
+    "impressions": 109800,
     "itemId": "7687819006891265297",
     "itemIds": [
      "7684168596594969872",
@@ -1965,20 +1961,20 @@
      "com": 0,
      "fav": 0,
      "like": 0,
-     "qv": 113
+     "qv": 102
     },
-    "clicks": 97,
+    "clicks": 2631,
     "cumulative": {
      "com": 0,
      "fav": 7,
      "like": 39,
-     "qv": 2279
+     "qv": 2281
     },
-    "durationSeconds": 58.1,
+    "durationSeconds": 59.53,
     "episode": 18,
-    "finishRate": 0.098361,
+    "finishRate": 0.357167,
     "highlight": false,
-    "impressions": 5636,
+    "impressions": 156611,
     "itemId": "7687818995839421713",
     "itemIds": [
      "7684168758281112833",
@@ -1999,20 +1995,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 99
+     "qv": 90
     },
-    "clicks": 39,
+    "clicks": 2368,
     "cumulative": {
      "com": 0,
      "fav": 3,
      "like": 37,
-     "qv": 2136
+     "qv": 2138
     },
-    "durationSeconds": 11.87,
+    "durationSeconds": 42.61,
     "episode": 19,
-    "finishRate": null,
+    "finishRate": 0.421528,
     "highlight": false,
-    "impressions": 463,
+    "impressions": 100904,
     "itemId": "7687818981964598544",
     "itemIds": [
      "7684168425261845776",
@@ -2032,21 +2028,21 @@
     "added": {
      "com": 0,
      "fav": 0,
-     "like": 2,
-     "qv": 92
+     "like": 3,
+     "qv": 83
     },
-    "clicks": 1833,
+    "clicks": 2266,
     "cumulative": {
      "com": 0,
      "fav": 2,
      "like": 38,
      "qv": 2000
     },
-    "durationSeconds": 51.98,
+    "durationSeconds": 49.79,
     "episode": 20,
-    "finishRate": 0.4532,
+    "finishRate": 0.416537,
     "highlight": false,
-    "impressions": 95282,
+    "impressions": 112829,
     "itemId": "7687818988423761169",
     "itemIds": [
      "7684187052618829064",
@@ -2067,20 +2063,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 86
+     "qv": 78
     },
-    "clicks": 67,
+    "clicks": 2083,
     "cumulative": {
      "com": 1,
      "fav": 2,
      "like": 38,
-     "qv": 1857
+     "qv": 1858
     },
-    "durationSeconds": 4.42,
+    "durationSeconds": 50.4,
     "episode": 21,
-    "finishRate": null,
+    "finishRate": 0.375818,
     "highlight": false,
-    "impressions": 296,
+    "impressions": 104977,
     "itemId": "7687819009961495825",
     "itemIds": [
      "7684168516794109200",
@@ -2101,20 +2097,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 80
+     "qv": 74
     },
-    "clicks": null,
+    "clicks": 2112,
     "cumulative": {
      "com": 0,
      "fav": 2,
      "like": 36,
-     "qv": 1742
+     "qv": 1743
     },
-    "durationSeconds": null,
+    "durationSeconds": 39.84,
     "episode": 22,
-    "finishRate": null,
+    "finishRate": 0.392749,
     "highlight": false,
-    "impressions": null,
+    "impressions": 84133,
     "itemId": "7687818991556971777",
     "itemIds": [
      "7684168642052754704",
@@ -2135,20 +2131,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 72
+     "qv": 67
     },
-    "clicks": 139,
+    "clicks": 2010,
     "cumulative": {
      "com": 1,
      "fav": 6,
      "like": 42,
-     "qv": 1663
+     "qv": 1664
     },
-    "durationSeconds": 8.58,
+    "durationSeconds": 45.64,
     "episode": 23,
-    "finishRate": 0.055556,
+    "finishRate": 0.401894,
     "highlight": false,
-    "impressions": 1192,
+    "impressions": 91744,
     "itemId": "7687818987199057169",
     "itemIds": [
      "7684168634209422608",
@@ -2169,20 +2165,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 77
+     "qv": 70
     },
-    "clicks": 198,
+    "clicks": 1985,
     "cumulative": {
      "com": 0,
      "fav": 2,
      "like": 29,
      "qv": 1604
     },
-    "durationSeconds": 6.06,
+    "durationSeconds": 47.34,
     "episode": 24,
-    "finishRate": 0.03,
+    "finishRate": 0.402951,
     "highlight": false,
-    "impressions": 1199,
+    "impressions": 93968,
     "itemId": "7687819015951043841",
     "itemIds": [
      "7684168606925524241",
@@ -2203,20 +2199,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 67
+     "qv": 62
     },
-    "clicks": 81,
+    "clicks": 1849,
     "cumulative": {
      "com": 1,
      "fav": 0,
      "like": 28,
      "qv": 1490
     },
-    "durationSeconds": 55.72,
+    "durationSeconds": 48.2,
     "episode": 25,
-    "finishRate": null,
+    "finishRate": 0.467968,
     "highlight": false,
-    "impressions": 4513,
+    "impressions": 89121,
     "itemId": "7687819023534279952",
     "itemIds": [
      "7684168597119307024",
@@ -2237,20 +2233,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 63
+     "qv": 59
     },
-    "clicks": null,
+    "clicks": 1847,
     "cumulative": {
      "com": 1,
      "fav": 3,
      "like": 33,
      "qv": 1417
     },
-    "durationSeconds": null,
+    "durationSeconds": 44.34,
     "episode": 26,
-    "finishRate": null,
+    "finishRate": 0.50274,
     "highlight": false,
-    "impressions": null,
+    "impressions": 81888,
     "itemId": "7687819008539643153",
     "itemIds": [
      "7684168670909664529",
@@ -2271,20 +2267,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 63
+     "qv": 59
     },
-    "clicks": 124,
+    "clicks": 1822,
     "cumulative": {
      "com": 0,
      "fav": 0,
      "like": 37,
      "qv": 1389
     },
-    "durationSeconds": 8.08,
+    "durationSeconds": 53.83,
     "episode": 27,
-    "finishRate": 0.038168,
+    "finishRate": 0.463939,
     "highlight": false,
-    "impressions": 1002,
+    "impressions": 98087,
     "itemId": "7687818995155684624",
     "itemIds": [
      "7684168683639360784",
@@ -2305,20 +2301,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 65
+     "qv": 60
     },
-    "clicks": 58,
+    "clicks": 1945,
     "cumulative": {
      "com": 0,
      "fav": 3,
      "like": 34,
      "qv": 1363
     },
-    "durationSeconds": 9.67,
+    "durationSeconds": 43.12,
     "episode": 28,
-    "finishRate": null,
+    "finishRate": 0.443914,
     "highlight": false,
-    "impressions": 561,
+    "impressions": 83876,
     "itemId": "7687819001610652944",
     "itemIds": [
      "7684168771543502081",
@@ -2339,20 +2335,20 @@
      "com": 0,
      "fav": 0,
      "like": 1,
-     "qv": 60
+     "qv": 56
     },
-    "clicks": 33,
+    "clicks": 1774,
     "cumulative": {
      "com": 0,
      "fav": 0,
      "like": 36,
      "qv": 1314
     },
-    "durationSeconds": 18.12,
+    "durationSeconds": 55.36,
     "episode": 29,
-    "finishRate": null,
+    "finishRate": 0.416104,
     "highlight": false,
-    "impressions": 598,
+    "impressions": 98206,
     "itemId": "7687819008833228033",
     "itemIds": [
      "7684168764161674512",
@@ -2373,20 +2369,20 @@
      "com": 0,
      "fav": 0,
      "like": 0,
-     "qv": 57
+     "qv": 53
     },
-    "clicks": 85,
+    "clicks": 1917,
     "cumulative": {
      "com": 0,
      "fav": 0,
      "like": 24,
      "qv": 1348
     },
-    "durationSeconds": 5.27,
+    "durationSeconds": 38.12,
     "episode": 30,
-    "finishRate": null,
+    "finishRate": 0.424645,
     "highlight": false,
-    "impressions": 448,
+    "impressions": 73082,
     "itemId": "7687818991884078337",
     "itemIds": [
      "7684168670452387073",
@@ -2405,22 +2401,22 @@
    {
     "added": {
      "com": 0,
-     "fav": 1,
+     "fav": 0,
      "like": 1,
-     "qv": 88
+     "qv": 75
     },
-    "clicks": null,
+    "clicks": 2015,
     "cumulative": {
      "com": 0,
      "fav": 3,
      "like": 33,
      "qv": 635
     },
-    "durationSeconds": null,
+    "durationSeconds": 25.79,
     "episode": 31,
-    "finishRate": null,
+    "finishRate": 0.151515,
     "highlight": false,
-    "impressions": null,
+    "impressions": 51967,
     "itemId": "7690829920297143572",
     "itemIds": [
      "7690487298751925512",
@@ -2441,20 +2437,20 @@
      "com": 0,
      "fav": 0,
      "like": 2,
-     "qv": 67
+     "qv": 59
     },
-    "clicks": null,
+    "clicks": 1809,
     "cumulative": {
      "com": 1,
      "fav": 3,
      "like": 45,
      "qv": 1444
     },
-    "durationSeconds": null,
+    "durationSeconds": 44.68,
     "episode": 32,
-    "finishRate": null,
+    "finishRate": 0.353789,
     "highlight": false,
-    "impressions": null,
+    "impressions": 80832,
     "itemId": "7687819007201660177",
     "itemIds": [
      "7684168655264894225",
@@ -2471,14 +2467,14 @@
     "versionCount": 10
    }
   ],
-  "start": "2026-11-02",
+  "start": "2026-11-06",
   "total": 32
  },
  "name": "The Count of Monte Cristo",
  "pending": false,
  "requested": {
-  "end": "2026-12-01",
-  "start": "2026-11-02"
+  "end": "2026-12-05",
+  "start": "2026-11-06"
  },
  "schema": 2,
  "seconds": {
@@ -2822,7 +2818,7 @@
    ]
   },
   "7687818943154703633": {
-   "checked": "2026-12-02T07:31:19+00:00",
+   "checked": "2026-12-07T11:43:41+00:00",
    "dataThrough": null,
    "episode": 16,
    "highlight": false,
@@ -5259,7 +5255,7 @@
    ]
   },
   "7687818964965133569": {
-   "checked": "2026-12-02T07:31:17+00:00",
+   "checked": "2026-12-07T11:43:39+00:00",
    "dataThrough": null,
    "episode": 15,
    "highlight": false,
@@ -7170,7 +7166,7 @@
    ]
   },
   "7687818973374582017": {
-   "checked": "2026-12-02T07:31:10+00:00",
+   "checked": "2026-12-07T11:43:31+00:00",
    "dataThrough": null,
    "episode": 11,
    "highlight": false,
@@ -7654,7 +7650,7 @@
    ]
   },
   "7687818973718662416": {
-   "checked": "2026-12-02T07:31:13+00:00",
+   "checked": "2026-12-07T11:43:35+00:00",
    "dataThrough": null,
    "episode": 13,
    "highlight": false,
@@ -8377,7 +8373,7 @@
    ]
   },
   "7687818975513808144": {
-   "checked": "2026-12-02T07:31:22+00:00",
+   "checked": "2026-12-07T11:43:45+00:00",
    "dataThrough": null,
    "episode": 18,
    "highlight": false,
@@ -9588,7 +9584,7 @@
    ]
   },
   "7687818976637865217": {
-   "checked": "2026-12-02T07:31:24+00:00",
+   "checked": "2026-12-07T11:43:47+00:00",
    "dataThrough": null,
    "episode": 19,
    "highlight": false,
@@ -10218,7 +10214,7 @@
    ]
   },
   "7687818983608732929": {
-   "checked": "2026-12-02T07:31:25+00:00",
+   "checked": "2026-12-07T11:43:49+00:00",
    "dataThrough": null,
    "episode": 20,
    "highlight": false,
@@ -10561,7 +10557,7 @@
    ]
   },
   "7687818984195902736": {
-   "checked": "2026-12-02T07:31:12+00:00",
+   "checked": "2026-12-07T11:43:33+00:00",
    "dataThrough": null,
    "episode": 12,
    "highlight": false,
@@ -14722,7 +14718,7 @@
    ]
   },
   "7687819002541788433": {
-   "checked": "2026-12-02T07:31:16+00:00",
+   "checked": "2026-12-07T11:43:37+00:00",
    "dataThrough": null,
    "episode": 14,
    "highlight": false,
@@ -15069,7 +15065,7 @@
    ]
   },
   "7687819006891265297": {
-   "checked": "2026-12-02T07:31:20+00:00",
+   "checked": "2026-12-07T11:43:43+00:00",
    "dataThrough": null,
    "episode": 17,
    "highlight": false,
