@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-01",
+ "asOf": "2026-12-05",
  "collectorVersion": 3,
  "failures": {
   "7595395894992850184": {
@@ -284,9 +284,10 @@
   }
  },
  "id": "7571058027617440779",
- "lastAttempt": "2026-12-04T07:05:12+00:00",
+ "lastAttempt": "2026-12-07T15:09:09+00:00",
+ "lastError": "HTTP 429 code 429",
  "materials": {
-  "checked": "2026-12-04T07:07:07+00:00",
+  "checked": "2026-12-07T15:09:18+00:00",
   "complete": true,
   "end": null,
   "rows": [],
@@ -2391,10 +2392,10 @@
   "total": 77
  },
  "name": "Thread of Fate",
- "pending": true,
+ "pending": false,
  "requested": {
-  "end": "2026-12-01",
-  "start": "2026-11-02"
+  "end": "2026-12-05",
+  "start": "2026-11-06"
  },
  "schema": 2,
  "seconds": {},
