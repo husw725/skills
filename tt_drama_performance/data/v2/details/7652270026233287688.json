@@ -1,59 +1,57 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "failures": {},
  "fallbacks": {},
  "id": "7652270026233287688",
- "lastAttempt": "2026-12-07T11:06:15+00:00",
+ "lastAttempt": "2026-12-08T11:05:49+00:00",
  "name": "Meu Ama Minha Voz",
  "requested": {
-  "end": "2026-12-05",
-  "start": "2026-11-06"
+  "end": "2026-12-06",
+  "start": "2026-11-07"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-12-07T11:06:25+00:00",
+   "checked": "2026-12-08T11:05:56+00:00",
    "data": [
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 10.33,
      "collectionId": "7655537016091841554",
      "handle": "altatv_app",
      "name": "AltaTV_APP",
      "region": "BR"
     },
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 11.9,
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 12.1,
      "collectionId": "7652564872387073045",
      "handle": "altatv_app",
      "name": "AltaTV_APP",
      "region": "BR"
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "audience-stats": {
-   "checked": "2026-12-07T11:06:23+00:00",
+   "checked": "2026-12-08T11:05:55+00:00",
    "data": {
     "age": {
-     "l3": 26.2556,
-     "l4": 25.4822,
-     "l5": 20.6215,
-     "unknown": 27.6406
+     "l3": 26.1351,
+     "l4": 25.7947,
+     "l5": 20.9528,
+     "unknown": 27.1174
     },
     "gender": {
-     "female": 52.4594,
-     "gender_unknown": 18.4522,
-     "male": 29.0885
+     "female": 52.3601,
+     "gender_unknown": 17.9416,
+     "male": 29.6983
     }
    },
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "traffic-added": {
-   "checked": "2026-12-07T11:06:25+00:00",
+   "checked": "2026-12-08T11:05:56+00:00",
    "data": [
     {
      "collectionId": "7655537016091841554",
@@ -65,86 +63,86 @@
     {
      "collectionId": "7652564872387073045",
      "com": 253,
-     "fav": 1650,
-     "like": 14576,
-     "qv": 2203
+     "fav": 1593,
+     "like": 13950,
+     "qv": 2172
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "traffic-stats": {
-   "checked": "2026-12-07T11:06:25+00:00",
+   "checked": "2026-12-08T11:05:56+00:00",
    "data": [
     {
      "collectionId": null,
      "key": "follow",
-     "pct": 0.1493
+     "pct": 0.1544
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 75.4615
+     "pct": 75.3849
     },
     {
      "collectionId": null,
      "key": "other",
-     "pct": 0.5391
+     "pct": 0.5284
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 4.2651
+     "pct": 4.2493
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 14.5938
+     "pct": 14.5981
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 0.0211
+     "pct": 0.0212
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 4.9701
+     "pct": 5.0636
     },
     {
      "collectionId": "7652564872387073045",
      "key": "other",
-     "pct": 0.5391
+     "pct": 0.5284
     },
     {
      "collectionId": "7652564872387073045",
      "key": "tab",
-     "pct": 0.0211
+     "pct": 0.0212
     },
     {
      "collectionId": "7652564872387073045",
      "key": "follow",
-     "pct": 0.1493
+     "pct": 0.1544
     },
     {
      "collectionId": "7652564872387073045",
      "key": "search",
-     "pct": 4.2652
+     "pct": 4.2494
     },
     {
      "collectionId": "7652564872387073045",
      "key": "other_profile",
-     "pct": 4.9674
+     "pct": 5.0607
     },
     {
      "collectionId": "7652564872387073045",
      "key": "self_profile",
-     "pct": 14.5942
+     "pct": 14.5986
     },
     {
      "collectionId": "7652564872387073045",
      "key": "fyp",
-     "pct": 75.4638
+     "pct": 75.3872
     },
     {
      "collectionId": "7655537016091841554",
@@ -152,8 +150,8 @@
      "pct": 100.0
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   }
  },
  "source": "contract_detail"

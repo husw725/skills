@@ -244,7 +244,12 @@
   }
  },
  "id": "7571058027617457163",
- "lastAttempt": "2026-12-08T03:05:26+00:00",
+ "lastAttempt": "2026-12-08T07:01:17+00:00",
+ "lastError": "等待平台分集数据超时",
+ "materialError": {
+  "checked": "2026-12-08T07:01:42+00:00",
+  "reason": "Locator.click: Timeout 8000ms exceeded."
+ },
  "materials": {
   "checked": "2026-12-08T03:07:05+00:00",
   "complete": true,
@@ -2594,7 +2599,7 @@
   "total": 80
  },
  "name": "Behind the Glory of the Runway",
- "pending": true,
+ "pending": false,
  "requested": {
   "end": "2026-12-05",
   "start": "2026-11-06"

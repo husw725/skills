@@ -1,18 +1,18 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "failures": {},
  "fallbacks": {},
  "id": "7665723308968809493",
- "lastAttempt": "2026-12-07T11:05:14+00:00",
+ "lastAttempt": "2026-12-08T11:04:21+00:00",
  "name": "My Rich Husband's Forbidden Love",
  "requested": {
-  "end": "2026-12-05",
-  "start": "2026-11-06"
+  "end": "2026-12-06",
+  "start": "2026-11-07"
  },
  "schema": 2,
  "sections": {
   "accounts": {
-   "checked": "2026-12-07T11:05:24+00:00",
+   "checked": "2026-12-08T11:04:31+00:00",
    "data": [
     {
      "collectionId": "7683259723344270352",
@@ -27,22 +27,24 @@
      "region": "VN"
     },
     {
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 337.0,
      "collectionId": "7683259717069853712",
      "handle": "altatv_eg",
      "name": "AltaTV",
      "region": "EG"
     },
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 107.33,
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 3.31,
      "collectionId": "7683259718214652929",
      "handle": "altatv_sa",
      "name": "AltaTV",
      "region": "SA"
     },
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 91.25,
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 150.0,
      "collectionId": "7666079236523873301",
      "handle": "altatv_us",
      "name": "AltaTV",
@@ -55,6 +57,8 @@
      "region": "BR"
     },
     {
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 46.1,
      "collectionId": "7669417872754545684",
      "handle": "altatv_mx",
      "name": "AltaTV",
@@ -67,40 +71,45 @@
      "region": "JP"
     },
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 6.14,
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 33.0,
      "collectionId": "7665987716710028306",
      "handle": "altatv_ca",
      "name": "AltaTV",
      "region": "CA"
     },
     {
-     "averageDurationDate": "2026-12-05",
-     "averageDurationSeconds": 240.69,
+     "averageDurationDate": "2026-12-06",
+     "averageDurationSeconds": 195.51,
      "collectionId": "7669417880966501397",
      "handle": "altatv_id",
      "name": "AltaTV",
      "region": "ID"
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "audience-stats": {
-   "checked": "2026-12-07T11:05:23+00:00",
+   "checked": "2026-12-08T11:04:29+00:00",
    "data": {
-    "age": null,
+    "age": {
+     "l3": 2.7383,
+     "l4": 10.7189,
+     "l5": 15.4039,
+     "unknown": 71.13900000000001
+    },
     "gender": {
-     "female": 29.1576,
-     "gender_unknown": 52.7884,
-     "male": 18.0539
+     "female": 28.8853,
+     "gender_unknown": 52.7625,
+     "male": 18.3522
     }
    },
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "traffic-added": {
-   "checked": "2026-12-07T11:05:24+00:00",
+   "checked": "2026-12-08T11:04:30+00:00",
    "data": [
     {
      "collectionId": "7681591238935647239",
@@ -124,6 +133,13 @@
      "qv": 15
     },
     {
+     "collectionId": "7669383455645438996",
+     "com": 0,
+     "fav": 1,
+     "like": 1,
+     "qv": 75
+    },
+    {
      "collectionId": "7669417872754545684",
      "com": 0,
      "fav": 0,
@@ -135,184 +151,172 @@
      "com": 0,
      "fav": 0,
      "like": 0,
-     "qv": 135
-    },
-    {
-     "collectionId": "7669383455645438996",
-     "com": 0,
-     "fav": 1,
-     "like": 1,
-     "qv": 93
+     "qv": 150
     },
     {
      "collectionId": "7665987716710028306",
      "com": 0,
      "fav": 2,
      "like": 2,
-     "qv": 387
+     "qv": 397
     },
     {
      "collectionId": "7683259718214652929",
      "com": 0,
      "fav": 4,
      "like": 3,
-     "qv": 1900
+     "qv": 1902
     },
     {
      "collectionId": "7666079236523873301",
      "com": 0,
      "fav": 42,
      "like": 57,
-     "qv": 14290
+     "qv": 14337
     },
     {
      "collectionId": "7669417880966501397",
      "com": 2,
-     "fav": 155,
-     "like": 520,
-     "qv": 96573
+     "fav": 156,
+     "like": 542,
+     "qv": 99088
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   },
   "traffic-stats": {
-   "checked": "2026-12-07T11:05:24+00:00",
+   "checked": "2026-12-08T11:04:31+00:00",
    "data": [
     {
      "collectionId": null,
+     "key": "follow",
+     "pct": 0.0008
+    },
+    {
+     "collectionId": null,
      "key": "other",
-     "pct": 0.1395
+     "pct": 0.1479
     },
     {
      "collectionId": null,
      "key": "tab",
-     "pct": 15.2217
-    },
-    {
-     "collectionId": null,
-     "key": "follow",
-     "pct": 0.0017
+     "pct": 14.7226
     },
     {
      "collectionId": null,
      "key": "recommend",
-     "pct": 13.4697
+     "pct": 14.0514
     },
     {
      "collectionId": null,
      "key": "other_profile",
-     "pct": 2.4743
+     "pct": 2.4532
     },
     {
      "collectionId": null,
      "key": "self_profile",
-     "pct": 2.2099
+     "pct": 2.1523
     },
     {
      "collectionId": null,
      "key": "fyp",
-     "pct": 0.3466
+     "pct": 0.4522
     },
     {
      "collectionId": null,
      "key": "search",
-     "pct": 66.1366
+     "pct": 66.0194
     },
     {
      "collectionId": "7665987716710028306",
      "key": "other",
-     "pct": 0.2123
-    },
-    {
-     "collectionId": "7665987716710028306",
-     "key": "follow",
-     "pct": 0.2123
+     "pct": 0.2066
     },
     {
      "collectionId": "7665987716710028306",
      "key": "recommend",
-     "pct": 0.2123
+     "pct": 0.2066
     },
     {
      "collectionId": "7665987716710028306",
      "key": "other_profile",
-     "pct": 12.9512
+     "pct": 12.6033
     },
     {
      "collectionId": "7665987716710028306",
      "key": "search",
-     "pct": 26.7516
+     "pct": 26.2397
     },
     {
      "collectionId": "7665987716710028306",
      "key": "self_profile",
-     "pct": 26.7516
+     "pct": 28.719
     },
     {
      "collectionId": "7665987716710028306",
      "key": "fyp",
-     "pct": 32.9087
+     "pct": 32.0248
     },
     {
      "collectionId": "7666079236523873301",
      "key": "other",
-     "pct": 0.1987
+     "pct": 0.198
     },
     {
      "collectionId": "7666079236523873301",
      "key": "fyp",
-     "pct": 0.1064
+     "pct": 0.1061
     },
     {
      "collectionId": "7666079236523873301",
      "key": "other_profile",
-     "pct": 0.1916
+     "pct": 0.1909
     },
     {
      "collectionId": "7666079236523873301",
      "key": "search",
-     "pct": 0.5108
+     "pct": 0.5162
     },
     {
      "collectionId": "7666079236523873301",
      "key": "self_profile",
-     "pct": 2.8095
+     "pct": 2.9418
     },
     {
      "collectionId": "7666079236523873301",
      "key": "recommend",
-     "pct": 23.7673
+     "pct": 23.7678
     },
     {
      "collectionId": "7666079236523873301",
      "key": "tab",
-     "pct": 72.4158
+     "pct": 72.2792
     },
     {
      "collectionId": "7669383455645438996",
      "key": "follow",
-     "pct": 0.5917
+     "pct": 0.6993
     },
     {
      "collectionId": "7669383455645438996",
      "key": "self_profile",
-     "pct": 1.1834
+     "pct": 1.3986
     },
     {
      "collectionId": "7669383455645438996",
      "key": "fyp",
-     "pct": 14.7929
+     "pct": 17.4825
     },
     {
      "collectionId": "7669383455645438996",
      "key": "search",
-     "pct": 23.0769
+     "pct": 21.6783
     },
     {
      "collectionId": "7669383455645438996",
      "key": "other_profile",
-     "pct": 60.355
+     "pct": 58.7413
     },
     {
      "collectionId": "7669417844362531860",
@@ -336,53 +340,58 @@
     },
     {
      "collectionId": "7669417872754545684",
-     "key": "fyp",
-     "pct": 2.4096
+     "key": "recommend",
+     "pct": 12.3457
     },
     {
      "collectionId": "7669417872754545684",
      "key": "search",
-     "pct": 38.5542
+     "pct": 12.3457
     },
     {
      "collectionId": "7669417872754545684",
      "key": "other_profile",
-     "pct": 59.0361
+     "pct": 34.1564
+    },
+    {
+     "collectionId": "7669417872754545684",
+     "key": "fyp",
+     "pct": 41.1523
     },
     {
      "collectionId": "7669417880966501397",
      "key": "other",
-     "pct": 0.1348
+     "pct": 0.1452
     },
     {
      "collectionId": "7669417880966501397",
      "key": "fyp",
-     "pct": 0.1107
+     "pct": 0.1177
     },
     {
      "collectionId": "7669417880966501397",
      "key": "other_profile",
-     "pct": 0.1711
+     "pct": 0.1756
     },
     {
      "collectionId": "7669417880966501397",
      "key": "self_profile",
-     "pct": 2.0315
+     "pct": 1.9413
     },
     {
      "collectionId": "7669417880966501397",
      "key": "tab",
-     "pct": 7.625
+     "pct": 7.2522
     },
     {
      "collectionId": "7669417880966501397",
      "key": "recommend",
-     "pct": 12.4629
+     "pct": 13.1624
     },
     {
      "collectionId": "7669417880966501397",
      "key": "search",
-     "pct": 77.464
+     "pct": 77.2057
     },
     {
      "collectionId": "7683259717069853712",
@@ -392,17 +401,17 @@
     {
      "collectionId": "7683259718214652929",
      "key": "self_profile",
-     "pct": 1.5298
+     "pct": 1.5109
     },
     {
      "collectionId": "7683259718214652929",
      "key": "fyp",
-     "pct": 3.905
+     "pct": 4.9702
     },
     {
      "collectionId": "7683259718214652929",
      "key": "other_profile",
-     "pct": 94.5652
+     "pct": 93.5189
     },
     {
      "collectionId": "7683259723344270352",
@@ -410,8 +419,8 @@
      "pct": 100.0
     }
    ],
-   "end": "2026-12-05",
-   "start": "2026-11-06"
+   "end": "2026-12-06",
+   "start": "2026-11-07"
   }
  },
  "source": "contract_detail"

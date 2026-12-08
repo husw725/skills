@@ -1,0 +1,153 @@
+{
+ "asOf": "2026-12-05",
+ "failures": {
+  "audience-stats": "平台未返回观众画像，不按0填充"
+ },
+ "fallbacks": {},
+ "id": "7615580190361736248",
+ "lastAttempt": "2026-12-07T11:07:03+00:00",
+ "name": "Dogfather第二季",
+ "requested": {
+  "end": "2026-12-05",
+  "start": "2026-11-06"
+ },
+ "schema": 2,
+ "sections": {
+  "accounts": {
+   "checked": "2026-12-07T11:07:29+00:00",
+   "data": [
+    {
+     "collectionId": "7626236633574020116",
+     "handle": "altatvapp",
+     "name": "Altatvapp",
+     "region": "US"
+    },
+    {
+     "collectionId": "7626262148880864276",
+     "handle": "altatv_app",
+     "name": "AltaTV_APP",
+     "region": "BR"
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "handle": "altatvapp_shortdrama",
+     "name": "altatvapp_shortdrama",
+     "region": "CA"
+    }
+   ],
+   "end": "2026-12-05",
+   "start": "2026-11-06"
+  },
+  "traffic-added": {
+   "checked": "2026-12-07T11:07:29+00:00",
+   "data": [
+    {
+     "collectionId": "7626262148880864276",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 1
+    },
+    {
+     "collectionId": "7626236633574020116",
+     "com": 0,
+     "fav": 0,
+     "like": 0,
+     "qv": 0
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "com": 0,
+     "fav": 1,
+     "like": 2,
+     "qv": 67
+    }
+   ],
+   "end": "2026-12-05",
+   "start": "2026-11-06"
+  },
+  "traffic-stats": {
+   "checked": "2026-12-07T11:07:29+00:00",
+   "data": [
+    {
+     "collectionId": null,
+     "key": "fyp",
+     "pct": 3.7037
+    },
+    {
+     "collectionId": null,
+     "key": "recommend",
+     "pct": 1.4815
+    },
+    {
+     "collectionId": null,
+     "key": "other_profile",
+     "pct": 58.5185
+    },
+    {
+     "collectionId": null,
+     "key": "search",
+     "pct": 26.6667
+    },
+    {
+     "collectionId": null,
+     "key": "self_profile",
+     "pct": 9.6296
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "key": "recommend",
+     "pct": 1.6667
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "key": "fyp",
+     "pct": 4.1667
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "key": "self_profile",
+     "pct": 6.6667
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "key": "search",
+     "pct": 23.3333
+    },
+    {
+     "collectionId": "7626191364270887957",
+     "key": "other_profile",
+     "pct": 64.1667
+    },
+    {
+     "collectionId": "7626236633574020116",
+     "key": "other_profile",
+     "pct": 16.6667
+    },
+    {
+     "collectionId": "7626236633574020116",
+     "key": "self_profile",
+     "pct": 25.0
+    },
+    {
+     "collectionId": "7626236633574020116",
+     "key": "search",
+     "pct": 58.3333
+    },
+    {
+     "collectionId": "7626262148880864276",
+     "key": "search",
+     "pct": 33.3333
+    },
+    {
+     "collectionId": "7626262148880864276",
+     "key": "self_profile",
+     "pct": 66.6667
+    }
+   ],
+   "end": "2026-12-05",
+   "start": "2026-11-06"
+  }
+ },
+ "source": "contract_detail"
+}
