@@ -7,8 +7,8 @@
   python daily_update.py --push     # 同上，并把 data/ 和 report.html 推送到 git
   python daily_update.py --headless # 无窗口运行（登录态已保存时可用）
 
-退出码: 0 成功 / 2 登录态失效（需重跑 --login）/ 3 导出失败 / 4 其他错误
-依赖: pip install playwright openpyxl && playwright install chromium
+退出码: 0 成功 / 2 登录态失效 / 3 导出失败 / 4 其他错误 / 5 本机已停采
+依赖: pip install -r requirements.txt 和系统 Chrome
 """
 import argparse, datetime, json, os, re, subprocess, sys, time
 
@@ -391,7 +391,17 @@ def git_stuck(base=BASE):
     return '；'.join(parts)
 
 
+def collection_disabled():
+    # Machine-local retirement marker. Never contact the site or notify on this path.
+    return os.path.lexists(os.path.join(BASE, '.collection-disabled'))
+
+
+DISABLED_MESSAGE = '此目录已停采，禁止登录、采集和发布。请在迁移目标机按 MIGRATION.md 接手。'
+
+
 def open_page(p, headless):
+    if collection_disabled():
+        raise RuntimeError(DISABLED_MESSAGE)
     kw = dict(headless=headless,
               args=['--disable-blink-features=AutomationControlled'],
               viewport={'width': 1440, 'height': 900}, locale='en-US',
@@ -637,6 +647,9 @@ def sync_s3(today):
 
 
 def run(push, headless):
+    if collection_disabled():
+        log(DISABLED_MESSAGE)
+        return 5
     today = datetime.date.today().isoformat()
     os.makedirs(DATA, exist_ok=True)
     # 仓库体检必须放在最前面：卡住时"已验收就跳过"那条路径会在 git 分发之前就 return，
@@ -1006,6 +1019,9 @@ if __name__ == '__main__':
     ap.add_argument('--audit', action='store_true',
                     help='离线全量复查已入库快照并重建验收台账（不开浏览器、不改数据）')
     a = ap.parse_args()
+    if not a.audit and collection_disabled():
+        log(DISABLED_MESSAGE)
+        sys.exit(5)
     if a.local_only:
         if a.push:
             ap.error('--local-only 不能和 --push 同时使用')
