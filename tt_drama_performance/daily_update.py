@@ -689,7 +689,7 @@ def run(push, headless):
                 log('登录态失效：请先运行  python daily_update.py --login')
                 notify_once('login_expired',
                             '【TikTok短剧日报】登录态失效，今日数据未更新。'
-                            '请到 Windows 机器上双击 login.bat 重新登录一次即可恢复。')
+                            '请仅在当前指定的采集电脑上使用项目虚拟环境运行 daily_update.py --login。')
                 return 2
 
             alert_clear('login_expired')      # 登录态恢复了，下次失效要能立刻推出去

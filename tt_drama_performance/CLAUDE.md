@@ -2,6 +2,8 @@
 
 TikTok 短剧数据日报（建于 2026-07-28），每日更新流程见 PLAYBOOK.md。
 
+**2026-12-15 停采交接**。原 Windows 主机已退役，TTDramaDaily 已禁用。保留本机 .collection-disabled，禁止在该机重登、采集、启用任务。Mac 只作开发和归档。美国目标机待接手，按 MIGRATION.md 操作。下文 Windows 环境、任务周期、路径与历史状态只作参考。
+
 ## 2026-11 新版页面（优先于下文旧版事实）
 
 - 登录检测兼容 `Export` / `Export Data`。新版通过浏览器正常切换日期和分页，观察站点自己发出的响应；不直接请求或重放带签名的 API。
@@ -27,7 +29,7 @@ TikTok 短剧数据日报（建于 2026-07-28），每日更新流程见 PLAYBOO
 - 页面占满可用宽度（100%），保留两侧16px页内边距，不恢复1080px容器上限；SVG图表按实际容器宽度绘制，手机端保持内容不横向溢出。
 - 原始 `report.html` 保留可独立打开的完整单文件HTML，兼容业务读取与离线检查。浏览器快速入口和Pages使用 `report_delivery.py` 生成的 `output/report-web/index.html`，按需请求同源 `data/<section>-<sha256>.json`：画像/分集与单剧历史在进入视区时加载，旧档在展开时、单日明细在日期分析时加载。新版生成器用 `report_codec.py` 的compact-v1无损编码减少重复字段/字符串，浏览器恢复原DATA结构；旧plain JSON仍可读。读取已生成报表请用 `read_report_payload()`，不要再正则后直接json.loads。折叠明细展开时才绘制，清空查询时须同时用 `clearDataTable()`取消旧回调；浏览器检查先等待 `document.documentElement.dataset.reportReady==='true'`。
 - S3保留完整原始HTML的 `report.html` 兼容已有业务消费；默认另同步动态浏览器快速入口 `report-fast.html` 及同路径 `data/`，HTML/JSON使用HTTP `Content-Encoding:gzip`。完整数据保持一致，但首屏不再内嵌全部明细。数据段按内容hash命名、长期immutable缓存，HTML no-cache；先上传全部数据段再切HTML，旧hash不能随新发布删除。Pages在同一提交镜像index.html及data/，各站请求自身同源相对路径，不改S3桶CORS/ACL。分段读取校验SHA-256、20秒超时、有明确失败和重试提示；并发请求合并，晚回包不得覆盖更新后的日期选择；输入日期在加载中被编辑时取消本次分析，提示重新点击。已有分片须校验内容，坏文件原子重建；发布前再核对摘要。完整性失败的浏览器重试使用reload绕过旧缓存。`s3_fast_report=false` 可禁用此额外入口，不改原地址。SDK若读取快速入口须按Content-Encoding处理，不能当未压缩文件直接存取。
-- 本仓库每 4 小时有 Windows 定时任务自动推送数据提交。**动手改任何东西之前先 `git pull --rebase --autostash`**，改完立即 commit+push，压缩撞车窗口。report.html 冲突时：取 theirs 完成 rebase → 重新跑 generate_report.py → amend。
+- 自动推送已暂停，迁移接手后仍可能有数据提交。**动手改任何东西之前先 `git pull --rebase --autostash`**，改完立即 commit+push，压缩撞车窗口。report.html 冲突时：取 theirs 完成 rebase → 重新跑 generate_report.py → amend。
 - **`git pull --rebase --autostash` 在 autostash 落不回去时返回码仍是 0**（已复现验证），只在 stdout 里留一行 "Applying autostash resulted in conflicts."。index 留 UU 但**没有** MERGE_HEAD/rebase-merge，`git rebase --abort` 救不了，只能解冲突后 `git add`（本地改动同时还留在 `git stash list` 里）。这之后每一轮 pull 都是 "Pulling is not possible because you have unmerged files"：采集照常、git 全废。2026-08-26 就这么静默卡了 5 天 30 轮，08-24/08-26 两份已验收快照一直没推出去。`daily_update.git_stuck()` 现在每轮开头 + 每次 pull 之后都体检 index，卡住就钉钉告警并禁掉本轮 git（S3 和本地入库照常）。
 
 ## 关键事实（代码里看不出来的坑）
