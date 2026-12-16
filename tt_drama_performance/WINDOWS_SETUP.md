@@ -1,4 +1,4 @@
-# 美国目标机为 Windows 时的定时设置
+# 美国 Windows 新机定时设置
 
 旧 Windows 已停采，请保留其禁用任务和本地停采标记。先完成 [迁移说明](MIGRATION.md) 的安装、手工登录、本地试采和正式发布验收。原 `install.bat` 已改为只安装依赖、初始化缺失配置、验证本地存档，不会注册任务。
 
@@ -6,20 +6,24 @@
 
 ```powershell
 powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1
+if ($LASTEXITCODE -ne 0) { throw "预览失败，请先排查" }
 ```
 
-预览应显示当前账号、目标项目路径、六个 UTC 整点和登录补跑。仅在新机正式切换时运行下列命令，注册的任务初始为禁用状态。已存在同名任务时脚本会退出，不覆盖原定义。
+预览应显示机器名、当前账号、目标项目路径、六个 UTC 整点和登录补跑。对照远程桌面的目标设备信息确认新机名，以下命令在同一 PowerShell 窗口分步执行。仅在新机正式切换时运行下列命令，注册的任务初始为禁用状态。已存在同名任务时脚本会退出，不覆盖原定义。
 
 ```powershell
-powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1 -RegisterDisabled
+$targetComputer = Read-Host '输入已核对的美国新机电脑名'
+powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1 -RegisterDisabled -TargetComputer $targetComputer
+if ($LASTEXITCODE -ne 0) { throw "注册失败，请勿继续启用" }
 Get-ScheduledTask -TaskName TTDramaDaily -TaskPath '\' | Select-Object TaskName, State, Actions
 (Get-ScheduledTask -TaskName TTDramaDaily -TaskPath '\').Triggers | Select-Object StartBoundary, Delay
 ```
 
-确认路径和时点、桌面登录用户及两端 Git/S3 凭据正确，并且没有手工采集在运行，才在新机启用。启用后可能触发错过时点的补跑。
+确认任务状态是 Disabled，路径和时点、桌面登录用户及两端 Git/S3 凭据正确，并且没有手工采集在运行，才在新机启用。脚本核对机器名、注册时的账号、执行命令和工作目录，并检查两个仓库的 main 分支和 origin 地址。只启用本脚本为新机注册的任务。启用后可能触发错过时点的补跑。
 
 ```powershell
-Enable-ScheduledTask -TaskName TTDramaDaily -TaskPath '\'
+powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1 -EnableExisting -TargetComputer $targetComputer
+if ($LASTEXITCODE -ne 0) { throw "未能启用，请核对机器、账号、仓库和任务路径" }
 Get-ScheduledTaskInfo -TaskName TTDramaDaily -TaskPath '\' | Select-Object LastRunTime, LastTaskResult, NextRunTime
 ```
 

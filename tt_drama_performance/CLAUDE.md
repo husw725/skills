@@ -2,7 +2,7 @@
 
 TikTok 短剧数据日报（建于 2026-07-28），每日更新流程见 PLAYBOOK.md。
 
-**2026-12-15 停采交接**。原 Windows 主机已退役，TTDramaDaily 已禁用。保留本机 .collection-disabled，禁止在该机重登、采集、启用任务。Mac 只作开发和归档。美国目标机待接手，按 MIGRATION.md 操作。下文 Windows 环境、任务周期、路径与历史状态只作参考。
+**2026-12-15 停采交接**。原 Windows 主机已退役，TTDramaDaily 已禁用。保留本机 .collection-disabled，禁止在该机重登、采集、启用任务。Mac 只作开发和归档。2026-12-16 已确认美国目标机为 Windows，待接手。按 MIGRATION.md 和 WINDOWS_SETUP.md 操作。下文 Windows 环境、任务周期、路径与历史状态只作参考。
 
 ## 2026-11 新版页面（优先于下文旧版事实）
 
