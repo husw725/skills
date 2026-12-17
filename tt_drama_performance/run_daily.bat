@@ -9,7 +9,6 @@ if exist ".collection-disabled" (
 rem force UTF-8 so Chinese log lines are not written as GBK (mojibake in editors)
 set PYTHONUTF8=1
 if not exist config.json exit /b 1
-rem pull latest code/data first so all machines stay in sync
-git pull --rebase --autostash >> daily_update.log 2>&1
-.venv\Scripts\python daily_update.py >> daily_update.log 2>&1
+if not exist .venv\Scripts\python.exe exit /b 1
+.venv\Scripts\python.exe -u daily_update.py >> daily_update.log 2>&1
 exit /b %ERRORLEVEL%

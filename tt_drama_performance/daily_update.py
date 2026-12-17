@@ -5,6 +5,7 @@
   python daily_update.py --login    # 首次运行：打开浏览器，人工登录一次（登录态存 browser_profile/）
   python daily_update.py            # 日常：导出 xlsx + 抓趋势 + 重新生成 report.html
   python daily_update.py --push     # 同上，并把 data/ 和 report.html 推送到 git
+  python daily_update.py --publish-s3-only  # 复核并发布现有新版报告，不采集、不访问 Git
   python daily_update.py --headless # 无窗口运行（登录态已保存时可用）
 
 退出码: 0 成功 / 2 登录态失效 / 3 导出失败 / 4 其他错误 / 5 本机已停采
@@ -19,7 +20,7 @@ DATA = os.path.join(BASE, 'data')
 PROFILE = os.path.join(BASE, 'browser_profile')
 URL = 'https://www.tiktokdramacenter.com/analytics/content-performance'
 
-CFG = {'dingtalk_webhook': '', 'git_push': True, 'headless': False}
+CFG = {'dingtalk_webhook': '', 'git_push': False, 's3_publish': False, 'headless': False}
 try:
     CFG.update(json.load(open(os.path.join(BASE, 'config.json'), encoding='utf-8')))
 except FileNotFoundError:
@@ -593,9 +594,12 @@ def data_date(page):
 def sync_s3(today):
     """report.html 推到团队 S3 固定 key（config: s3_report_path，相对 aigc/drama/）。
     覆盖同一 key，外部引用链接保持不变。凭证用 config.json 的 s3_ak/s3_sk
-    或环境变量 S3_UPLOAD_AK/S3_UPLOAD_SK。未配置则跳过，失败不影响主流程。"""
+    或环境变量 S3_UPLOAD_AK/S3_UPLOAD_SK，也可由 boto3 默认凭据链提供。"""
     rel = CFG.get('s3_report_path', '').strip().strip('/')
     if not rel:
+        if CFG.get('s3_publish') is True:
+            log('S3 发布已开启，但缺少 s3_report_path。')
+            return False
         return True
     try:
         import boto3
@@ -645,8 +649,48 @@ def sync_s3(today):
             log(f'S3 快速入口已同步 s3://starlitshorts/{fast_key}')
         return True
     except Exception as e:
-        log(f'S3 同步失败（不影响主流程）: {e}')
+        log(f'S3 同步失败: {e}')
         return False
+
+
+def publish_existing_s3():
+    """Verify and publish the accepted local v2 report without opening a browser."""
+    if collection_disabled():
+        log(DISABLED_MESSAGE)
+        return 5
+    if not CFG.get('s3_report_path', '').strip().strip('/'):
+        log('缺少 s3_report_path，未发布。')
+        return 4
+    from pathlib import Path
+    from analytics_v2 import audit_data, read_json
+    from report_codec import read_report_payload
+    from report_v2 import build_payload
+
+    base = Path(BASE)
+    try:
+        manifest = read_json(base / 'data/v2/latest.json')
+        payload = read_report_payload((base / 'report.html').read_text(encoding='utf-8'))
+        if (not manifest or manifest.get('schema') != 2 or payload.get('schema') != 2
+                or not manifest.get('latest') or payload.get('dataThrough') != manifest['latest']):
+            log('新版报告与当前存档截止日不一致，未发布。')
+            return 4
+        count, problems = audit_data(base)
+        if not count or problems:
+            log(f'新版存档复核失败，{count} 份存档有 {len(problems)} 个问题，未发布。')
+            return 4
+        # A correction may change the data without moving the cutoff. Rebuild
+        # the payload in memory, leaving the original time and AI prose intact.
+        expected = build_payload(base)
+        for key in ('generated', 'aiInsights'):
+            expected[key] = payload.get(key)
+        if expected != payload:
+            log('新版报告内容与当前存档不一致，未发布。')
+            return 4
+    except Exception as exc:
+        log(f'无法复核新版报告（{type(exc).__name__}），未发布。')
+        return 4
+    log(f'复核通过，{count} 份存档，报告截至 {manifest["latest"]}。')
+    return 0 if sync_s3(manifest['latest']) else 4
 
 
 def run(push, headless):
@@ -966,7 +1010,7 @@ def publish_report(dd, push, stuck, *, data_paths=None, clear_alerts=True):
     #    GitHub 偶发连不上时 S3 照常更新。
     s3_ok = True
     pages_ok = True
-    if push or stuck:
+    if push or stuck or CFG.get('s3_publish') is True:
         s3_ok = sync_s3(dd)          # S3 是业务系统的消费口，git 卡住也得照常更新
     if stuck:
         log('git 仓库仍卡在中间态，本轮不做 git 分发（本地已入库，解开冲突后会一并补推）。')
@@ -1013,15 +1057,20 @@ def publish_report(dd, push, stuck, *, data_paths=None, clear_alerts=True):
     return 0
 
 
-if __name__ == '__main__':
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--login', action='store_true', help='首次人工登录')
     ap.add_argument('--push', action='store_true', help='更新后 git 推送')
     ap.add_argument('--headless', action='store_true', help='无浏览器窗口运行')
     ap.add_argument('--local-only', action='store_true', help='只采集和生成本地报告，不分发或发送通知')
+    ap.add_argument('--publish-s3-only', action='store_true', help='只复核并发布现有新版报告到 S3，不采集、不访问 Git')
     ap.add_argument('--audit', action='store_true',
                     help='离线全量复查已入库快照并重建验收台账（不开浏览器、不改数据）')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    if a.publish_s3_only:
+        if a.local_only or a.push or a.login or a.audit or a.headless:
+            ap.error('--publish-s3-only 请单独使用')
+        return publish_existing_s3()
     if not a.audit and collection_disabled():
         log(DISABLED_MESSAGE)
         sys.exit(5)
@@ -1029,6 +1078,7 @@ if __name__ == '__main__':
         if a.push:
             ap.error('--local-only 不能和 --push 同时使用')
         CFG['git_push'] = False
+        CFG['s3_publish'] = False
         CFG['dingtalk_webhook'] = ''
     if a.audit:
         if os.path.exists(os.path.join(DATA, 'v2', 'latest.json')):
@@ -1053,7 +1103,7 @@ if __name__ == '__main__':
         with sync_playwright() as p:
             sys.exit(do_login(p))
     try:
-        sys.exit(run(a.push or CFG['git_push'], a.headless or CFG['headless']))
+        return run(a.push or CFG['git_push'] is True, a.headless or CFG['headless'])
     except SystemExit:
         raise
     except Exception as e:
@@ -1065,3 +1115,7 @@ if __name__ == '__main__':
                     f'【TikTok短剧日报】运行异常中止：{e.__class__.__name__}: {str(e)[:150]}。'
                     '今日数据可能未更新，请检查 daily_update.log。')
         sys.exit(4)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
