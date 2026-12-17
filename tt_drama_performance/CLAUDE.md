@@ -1,8 +1,15 @@
 # TT 短剧日报管道
 
-TikTok 短剧数据日报（建于 2026-07-28），每日更新流程见 PLAYBOOK.md。
+TikTok 短剧数据日报（建于 2026-07-28）。当前生产运行和维护见 [MIGRATION.md](MIGRATION.md) 和 [WINDOWS_SETUP.md](WINDOWS_SETUP.md)。PLAYBOOK.md 保留旧版人工导出流程。
 
-**2026-12-15 停采交接**。原 Windows 主机已退役，TTDramaDaily 已禁用。保留本机 .collection-disabled，禁止在该机重登、采集、启用任务。Mac 只作开发和归档。2026-12-17 美国 Windows 已安装并离线验收，待登录和正式切换。按 MIGRATION.md 和 WINDOWS_SETUP.md 操作。下文 Windows 环境、任务周期、路径与历史状态只作参考。
+**2026-12-17 起仅在美国 Windows 采集并向 S3 发布。** 新机已完成登录、首轮采集和发布。原 Windows 的 TTDramaDaily 保持禁用，保留原机 `.collection-disabled`，不在该机重登、采集或启用任务。Mac 只作开发和归档。
+
+## 生产运行
+
+- 新机项目位于 `%USERPROFILE%\TTDrama\skills\tt_drama_performance`。TTDramaDaily 使用 `run_daily.bat` 和项目虚拟环境，沿用北京时间每天 03、07、11、15、19、23 整点。启动方式、调度核验与补跑见 [Windows 定时设置](WINDOWS_SETUP.md)。日志在 `daily_update.log`。
+- `headless=true` 时日常采集复用同一 Windows 用户的 `browser_profile`，专用浏览器按 UTC 解释平台日历。登录失效时，确认采集已停止，在新机桌面双击「TikTok 短剧数据后台登录」重新登录。保留私有 `config.json` 的访问权限，密钥和登录态不得提交。
+- `s3_publish=true`、`s3_report_path="report/tt_drama"`、`s3_fast_report=true`、`git_push=false`、`pages_repo_dir=""`。日常任务无需 GitHub 登录，不自动拉取代码、提交数据或更新 Pages。生产原始档案和修订保存在新机 `data/`，S3 仅发布报告和按需加载的分片。更新代码时保留生产目录中所有数据和 `report.html`。
+- `daily_update.py --local-only` 用于本地试采，关闭分发和通知。首次发布或补发已验收的新版报告用 `daily_update.py --publish-s3-only`，它先复核存档、截止日和报告内容再上传，不重新采集。不要在定时入口添加 `--push`，它会启用旧的 Git 推送流程。
 
 ## 2026-11 新版页面（优先于下文旧版事实）
 
@@ -21,25 +28,23 @@ TikTok 短剧数据日报（建于 2026-07-28），每日更新流程见 PLAYBOO
 - `episode_insights.py` 是独立分集运营来源：正常Core页完整游标翻页（total/日期/ID一致才验收）保存累计/区间新增四指标、平台分集完播率及平均观看秒数；曝光/点击先留原值，不构造转化漏斗。逐秒通过正常Episode data/Switch episode交互，在无跨集歧义的已知发布版本itemIds中关联本次操作后实际响应，按实际单个视频item_id保存retention/likes，缺秒留空；平台帮助定义分别为到达该秒观众/总播放观众、该秒点赞/总点赞数，不用有效播放当分母，不把表格完播率与单视频尾值互换，不推断流失人数。已实测发布超过7天仍有曲线，不能按提示文案硬过滤。
 - 分集运营同时独立采集衍生素材material-catalog完整目录及material-stats原值，元数据ms时间/时长转UTC日期/秒，发布视频分行不合并同名素材，目录和统计分页/日期/ID都须核对。点击/曝光只作为显式事件比，零或缺失分母留空，不推算人数转化/ROI/带剧贡献；统计失败不阻止首次保存已完整验收的素材目录，但不拿缺失统计替换旧完整统计。账号人均时长仅在秒值和独立avg_play_date成对时保存，按有值日展示，不当区间均值；旧元数据兼容，仍拒绝UID/签名URL。
 - 新分集运营档案在data/v2/episode_insights/，值修订留episode_insights_revisions/。默认v2_episode_insights=true，每轮20分钟、每剧最多新尝试10个视频，优先新剧，pending按视频进度续采；成功/失败24h冷却，跳过不续期，失败保留旧实测时间。报表新增episodeInsightCatalog+episodeInsights，快速入口每剧一个episode-<ID>-<hash>.json，进入卡片/切剧才下载，仍保留完整离线report。
-- 主接口失败时，已验收report DATA是主榜保留基线：refresh_episode_report仅刷新独立运营数据并加主刷新失败说明；publish_report限定Git路径为新分集档/修订/清单与report，不提交本轮未验收的主数据中间文件。整轮仍返回4、不清主告警，不把补充分发成功当主数据成功。日期选择器须等待可见日期单元格，不把Semi刚显示的空壳/重绘过渡误判为结构变化。
-- Windows 分发：默认代理/Schannel连接失败时，Git使用单次OpenSSL+直连重试，S3保留TLS校验直连重试，不修改全局代理/证书设置。SSH非交互会话可能读不到WinCredMan凭证；实际计划任务Interactive会话已验证可push。Windows已配置 `pages_repo_dir=E:\workspace\tt-drama-report`，复用原GitHub Pages地址。临时验证任务要及时删除，验证脚本禁用webhook。主仓库与Pages通过限定路径的 `git diff --quiet HEAD -- ...` 判断空提交并跳过，继续push/后续发布，不依赖Git提示文本且不吞真实错误。
+- 主接口失败时，`refresh_episode_report` 保留已验收的主榜，仅刷新独立运营数据并加主刷新失败说明。程序仍会尝试将补充报告发布到 S3。整轮返回 4，保留主告警，下一轮继续重试。日期选择器须等待可见日期单元格，不把Semi刚显示的空壳/重绘过渡误判为结构变化。
+- S3 连接失败时仅对本次上传直连重试，保留 TLS 校验，不修改全局代理或证书设置。发布失败时核对两个入口的版本和日志，保留本地已验收数据。临时验证任务及时删除，验证脚本禁用 webhook。
 
 ## 工作约定
 - 页面默认使用用户指定的白色浅色风格：浅灰页底、白色卡片、深色正文与蓝色强调（`#1890ff` / `#1677c8`）。后续页面维护沿用 `template.html` 的这套主题；表格、浮层和图表保持同一浅色配色。
 - 页面占满可用宽度（100%），保留两侧16px页内边距，不恢复1080px容器上限；SVG图表按实际容器宽度绘制，手机端保持内容不横向溢出。
-- 原始 `report.html` 保留可独立打开的完整单文件HTML，兼容业务读取与离线检查。浏览器快速入口和Pages使用 `report_delivery.py` 生成的 `output/report-web/index.html`，按需请求同源 `data/<section>-<sha256>.json`：画像/分集与单剧历史在进入视区时加载，旧档在展开时、单日明细在日期分析时加载。新版生成器用 `report_codec.py` 的compact-v1无损编码减少重复字段/字符串，浏览器恢复原DATA结构；旧plain JSON仍可读。读取已生成报表请用 `read_report_payload()`，不要再正则后直接json.loads。折叠明细展开时才绘制，清空查询时须同时用 `clearDataTable()`取消旧回调；浏览器检查先等待 `document.documentElement.dataset.reportReady==='true'`。
-- S3保留完整原始HTML的 `report.html` 兼容已有业务消费；默认另同步动态浏览器快速入口 `report-fast.html` 及同路径 `data/`，HTML/JSON使用HTTP `Content-Encoding:gzip`。完整数据保持一致，但首屏不再内嵌全部明细。数据段按内容hash命名、长期immutable缓存，HTML no-cache；先上传全部数据段再切HTML，旧hash不能随新发布删除。Pages在同一提交镜像index.html及data/，各站请求自身同源相对路径，不改S3桶CORS/ACL。分段读取校验SHA-256、20秒超时、有明确失败和重试提示；并发请求合并，晚回包不得覆盖更新后的日期选择；输入日期在加载中被编辑时取消本次分析，提示重新点击。已有分片须校验内容，坏文件原子重建；发布前再核对摘要。完整性失败的浏览器重试使用reload绕过旧缓存。`s3_fast_report=false` 可禁用此额外入口，不改原地址。SDK若读取快速入口须按Content-Encoding处理，不能当未压缩文件直接存取。
-- 自动推送已暂停，迁移接手后仍可能有数据提交。**动手改任何东西之前先 `git pull --rebase --autostash`**，改完立即 commit+push，压缩撞车窗口。report.html 冲突时：取 theirs 完成 rebase → 重新跑 generate_report.py → amend。
-- **`git pull --rebase --autostash` 在 autostash 落不回去时返回码仍是 0**（已复现验证），只在 stdout 里留一行 "Applying autostash resulted in conflicts."。index 留 UU 但**没有** MERGE_HEAD/rebase-merge，`git rebase --abort` 救不了，只能解冲突后 `git add`（本地改动同时还留在 `git stash list` 里）。这之后每一轮 pull 都是 "Pulling is not possible because you have unmerged files"：采集照常、git 全废。2026-08-26 就这么静默卡了 5 天 30 轮，08-24/08-26 两份已验收快照一直没推出去。`daily_update.git_stuck()` 现在每轮开头 + 每次 pull 之后都体检 index，卡住就钉钉告警并禁掉本轮 git（S3 和本地入库照常）。
+- 原始 `report.html` 保留可独立打开的完整单文件HTML，兼容业务读取与离线检查。浏览器快速入口使用 `report_delivery.py` 生成的 `output/report-web/index.html`，按需请求同源 `data/<section>-<sha256>.json`：画像/分集与单剧历史在进入视区时加载，旧档在展开时、单日明细在日期分析时加载。新版生成器用 `report_codec.py` 的compact-v1无损编码减少重复字段/字符串，浏览器恢复原DATA结构；旧plain JSON仍可读。读取已生成报表请用 `read_report_payload()`，不要再正则后直接json.loads。折叠明细展开时才绘制，清空查询时须同时用 `clearDataTable()`取消旧回调；浏览器检查先等待 `document.documentElement.dataset.reportReady==='true'`。
+- S3保留完整原始HTML的 `report.html` 兼容已有业务消费；默认另同步动态浏览器快速入口 `report-fast.html` 及同路径 `data/`，HTML/JSON使用HTTP `Content-Encoding:gzip`。完整数据保持一致，但首屏不再内嵌全部明细。数据段按内容hash命名、长期immutable缓存，HTML no-cache；先上传全部数据段再切HTML，旧hash不能随新发布删除。分片请求使用同源相对路径，不改S3桶CORS/ACL。分段读取校验SHA-256、20秒超时、有明确失败和重试提示；并发请求合并，晚回包不得覆盖更新后的日期选择；输入日期在加载中被编辑时取消本次分析，提示重新点击。已有分片须校验内容，坏文件原子重建；发布前再核对摘要。完整性失败的浏览器重试使用reload绕过旧缓存。`s3_fast_report=false` 可禁用此额外入口，不改原地址。SDK若读取快速入口须按Content-Encoding处理，不能当未压缩文件直接存取。
+- Mac 开发仓库改动前先 `git pull --rebase --autostash`，核对工作树，改完立即提交并推送本次涉及的文件。不要用开发仓库的旧报告解决生产机的数据冲突。
+- **`git pull --rebase --autostash` 在 autostash 落不回去时返回码仍是 0**（已复现验证），只在 stdout 里留一行 "Applying autostash resulted in conflicts."。index 留 UU 但**没有** MERGE_HEAD/rebase-merge，`git rebase --abort` 救不了，只能解冲突后 `git add`（本地改动同时还留在 `git stash list` 里）。这之后每一轮 pull 都是 "Pulling is not possible because you have unmerged files"：采集照常、git 全废。2026-08-26 就这么静默卡了 5 天 30 轮，08-24/08-26 两份已验收快照一直没推出去。旧版 Git 推送流程中的 `daily_update.git_stuck()` 会检查索引。当前 S3 定时任务不进入该流程。
 
-## 关键事实（代码里看不出来的坑）
+## 旧版累计导出与历史排查记录
 
 - 页面 Export Data 导出的 xlsx 是**各剧全量累计快照，与页面日期范围无关**（已用单日范围对比验证，两次导出字节一致）。所以剧目级日增量 = 相邻两天快照做差。
 - 机构级每日趋势数据在页面 React fiber 状态里（`scripts/extract_daily.js` 提取），API 有 X-Bogus/X-Gnarly 反爬签名，不要直接调接口。
 - javascript_tool 单次输出约 1000 字符，大 JSON 要 `window.__dump.slice(i, i+1000)` 分块读取后本地拼接校验。
 - `generate_report.py` 会把 `data/daily_stats_*.json` 合并进 `data/daily_history.json`（按日期去重）。
-- 会话内 cron（15:03）是 session-only、7天过期；已改为 Windows 计划任务 TTDramaDaily（03:00 起每 4 小时一轮，共 6 轮：03/07/11/15/19/23，run_daily.bat 开头 git pull 自动同步代码）。
-- 任务是 **Interactive 登录态**运行（config.json `headless:false`，要弹真 Chrome 窗口），所以**不能**改成 "Run whether user is logged on or not"（S4U 无桌面，headed Chrome 会挂）。代价是没登录时触发点直接跳过——已加 **At-logon 触发器（延迟 3 分钟）** 补跑，并关掉了电池限制（DisallowStartIfOnBatteries/StopIfGoingOnBatteries）。2026-08-13 凌晨重启后漏掉 03:00/07:00 两轮就是这个原因。
 - 平台数据滞后 2~3 天、夜里刷新、偶尔跳更。页面顶部 "data updated to YYYY-MM-DD"（中文界面"数据更新至"）**不可信**：平台会先翻这个标注、剧目行晚一天才补（2026-08-18 实测）。快照按**对账反推出来的真实截止日**命名，既不按标注也不按导出日期。
 - **对账是这个管道的地基**，必须按"同口径"算（只算两份快照都在的剧）。平台会把存量老剧新纳入统计，这类剧首现带的是全量历史累计（实测 +1,730,722），混进全行求和会把偏差冲爆（8-18 那次 148.6%），反而盖掉"老剧一部都没刷新"的真问题。同口径增量 vs 官方趋势区间和：正常日子偏差 <1%（常常个位数精确相等），极灵敏，可以直接当探针。
 - `true_cutoff()`：同口径增量 ≈ 趋势 (上一份, X] 区间和 的那个 X 就是这份快照的**真实截止日**，按 X 命名入库。定不出 X = 剧目行只刷了一部分 → 隔离重试。这一条同时消灭了"标注错位"和"半刷新入库"两类 bug。

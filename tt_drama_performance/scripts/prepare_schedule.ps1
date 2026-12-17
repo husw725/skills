@@ -1,8 +1,9 @@
-# Preview by default. Use only on the designated destination after publication checks.
+# Preview by default. Run only on the designated Windows host after checking S3.
 [CmdletBinding(DefaultParameterSetName='Preview')]
 param(
     [Parameter(ParameterSetName='Register')][switch] $RegisterDisabled,
     [Parameter(ParameterSetName='Enable')][switch] $EnableExisting,
+    [Parameter(ParameterSetName='Boot')][switch] $EnableBoot,
     [string] $TargetComputer
 )
 $ErrorActionPreference = 'Stop'
@@ -14,13 +15,15 @@ if (Test-Path -LiteralPath (Join-Path $root '.collection-disabled')) {
 $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
 $account = $identity.Name
 $description = "TTDramaDaily Windows migration on $env:COMPUTERNAME ($($identity.User.Value))"
-if (($RegisterDisabled -or $EnableExisting) -and $TargetComputer -ne $env:COMPUTERNAME) {
+$preview = -not ($RegisterDisabled -or $EnableExisting -or $EnableBoot)
+if (-not $preview -and $TargetComputer -ne $env:COMPUTERNAME) {
     throw 'Specify -TargetComputer with the confirmed destination computer name.'
 }
 $action = New-ScheduledTaskAction -Execute $env:ComSpec -Argument '/d /c run_daily.bat' -WorkingDirectory $root
-$principal = New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive
+$logonType = if ($EnableBoot) { 'Password' } else { 'Interactive' }
+$principal = New-ScheduledTaskPrincipal -UserId $account -LogonType $logonType -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 72)
-$settings.Enabled = $false
+$settings.Enabled = [bool]$EnableBoot
 $now = [DateTime]::UtcNow
 $triggers = foreach ($hour in 3, 7, 11, 15, 19, 23) {
     $at = $now.Date.AddHours($hour)
@@ -29,59 +32,81 @@ $triggers = foreach ($hour in 3, 7, 11, 15, 19, 23) {
     $trigger.StartBoundary = $at.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", [Globalization.CultureInfo]::InvariantCulture)
     $trigger
 }
-$login = New-ScheduledTaskTrigger -AtLogOn -User $account
-$login.Delay = 'PT3M'
-$triggers += $login
+if ($EnableBoot) {
+    $extra = New-ScheduledTaskTrigger -AtStartup
+} else {
+    $extra = New-ScheduledTaskTrigger -AtLogOn -User $account
+}
+$extra.Delay = 'PT3M'
+$triggers += $extra
 $definition = New-ScheduledTask -Description $description -Action $action -Trigger $triggers -Settings $settings -Principal $principal
-Write-Output "Computer: $env:COMPUTERNAME  Account: $account  Directory: $root"
-$definition.Triggers | Select-Object StartBoundary, Delay
-if (-not ($RegisterDisabled -or $EnableExisting)) {
+if ($preview) {
+    Write-Output "Computer: $env:COMPUTERNAME  Account: $account  Directory: $root"
+    $definition.Triggers | Select-Object StartBoundary, Delay
     Write-Output 'Preview only. No task created.'
     return
 }
-$existing = Get-ScheduledTask -TaskPath '\' | Where-Object { $_.TaskName -eq $name }
-if ($RegisterDisabled -and $existing) {
-    throw 'Existing task found. Review it before proceeding.'
-}
+if ((Split-Path -Leaf $root) -ne 'tt_drama_performance') { throw 'Unexpected project directory.' }
 foreach ($file in @('run_daily.bat', '.venv\Scripts\python.exe', 'config.json', 'data\v2\latest.json', 'report.html')) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing $file" }
 }
 $cfg = Get-Content -LiteralPath (Join-Path $root 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if (($cfg.git_push -ne $true) -or (-not $cfg.pages_repo_dir) -or (-not $cfg.s3_report_path)) {
-    throw 'Complete and verify production configuration first. See MIGRATION.md.'
+if ($cfg.git_push -isnot [bool] -or $cfg.git_push -or $cfg.s3_publish -isnot [bool] -or -not $cfg.s3_publish -or
+    $cfg.s3_report_path -cne 'report/tt_drama' -or $cfg.s3_fast_report -isnot [bool] -or -not $cfg.s3_fast_report -or
+    $cfg.headless -isnot [bool] -or -not $cfg.headless) {
+    throw 'Expected verified S3-only publishing, fast report and headless Chrome. See MIGRATION.md.'
 }
-if ($definition.Settings.Enabled -or $definition.Triggers.Count -ne 7) { throw 'Unexpected task definition' }
-
-function Assert-ProjectCheckout([string] $directory, [string] $repository) {
-    if (-not (Test-Path -LiteralPath (Join-Path $directory '.git') -PathType Container)) {
-        throw "Expected a Git clone for $repository. Do not schedule an extracted ZIP."
-    }
-    $branch = git -C $directory branch --show-current
-    if ($LASTEXITCODE -ne 0 -or $branch -ne 'main') { throw "Expected $repository on main." }
-    $pattern = '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)husw725/' + [regex]::Escape($repository) + '(\.git)?/?$'
-    foreach ($mode in @('fetch', 'push')) {
-        $options = @('remote','get-url','--all')
-        if ($mode -eq 'push') { $options += '--push' }
-        $urls = @(git -C $directory @options origin)
-        if ($LASTEXITCODE -ne 0 -or $urls.Count -ne 1 -or $urls[0] -notmatch $pattern) {
-            throw "Unexpected $repository $mode remote. Review origin."
-        }
-    }
-}
-$pages = $cfg.pages_repo_dir
-if (-not [IO.Path]::IsPathRooted($pages)) { $pages = Join-Path $root $pages }
-Assert-ProjectCheckout (Split-Path -Parent $root) 'skills'
-Assert-ProjectCheckout $pages 'tt-drama-report'
-if ((Split-Path -Leaf $root) -ne 'tt_drama_performance') { throw 'Unexpected project directory.' }
+Remove-Variable cfg
+$existing = Get-ScheduledTask -TaskPath '\' | Where-Object { $_.TaskName -eq $name }
 if ($RegisterDisabled) {
+    if ($existing) { throw 'Existing task found. Review it before proceeding.' }
     Register-ScheduledTask -TaskName $name -TaskPath '\' -InputObject $definition | Select-Object TaskName, State
     return
 }
-# Never enable a different job that happens to share the task name.
-if (-not $existing -or $existing.State.ToString() -ne 'Disabled' -or $existing.Settings.Enabled -or
-    $existing.Description -ne $description -or $existing.Principal.UserId -notin @($account, $identity.User.Value) -or
-    $existing.Actions.Count -ne 1 -or $existing.Actions[0].WorkingDirectory -ne $root -or
-    $existing.Actions[0].Execute -ne $action.Execute -or $existing.Actions[0].Arguments -ne $action.Arguments) {
-    throw 'Expected the disabled task prepared for this computer, user and project. Nothing enabled.'
+# Local user IDs may be returned without the computer prefix.
+$ids = @($account, $identity.User.Value)
+if ($account -eq "$env:COMPUTERNAME\$env:USERNAME") { $ids += $env:USERNAME }
+if (-not $existing -or $existing.Description -ne $description -or $existing.Principal.UserId -notin $ids -or
+    $existing.Principal.RunLevel -ne 'Limited' -or $existing.Actions.Count -ne 1 -or
+    $existing.Actions[0].WorkingDirectory -ne $root -or $existing.Actions[0].Execute -ne $action.Execute -or
+    $existing.Actions[0].Arguments -ne $action.Arguments) {
+    throw 'Expected the task prepared for this computer, user and project.'
 }
-$existing | Enable-ScheduledTask | Select-Object TaskName, State
+if ($EnableExisting) {
+    if ($existing.State -ne 'Disabled' -or $existing.Settings.Enabled -or $existing.Triggers.Count -ne 7) {
+        throw 'Expected the disabled task prepared by this script.'
+    }
+    $existing | Enable-ScheduledTask | Select-Object TaskName, State
+    return
+}
+# Upgrade the same task. No logon trigger in boot mode, avoiding an extra run after sign-in.
+if ($existing.State -ne 'Ready' -or -not $existing.Settings.Enabled) {
+    throw 'Wait for the enabled daily task to be idle, then try again.'
+}
+$windowsUser = [Security.Principal.WindowsPrincipal]::new($identity)
+if (-not $windowsUser.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    $arguments = '-NoProfile -ExecutionPolicy RemoteSigned -File "{0}" -EnableBoot -TargetComputer "{1}"' -f $PSCommandPath, $env:COMPUTERNAME
+    $child = Start-Process -FilePath "$PSHOME\powershell.exe" -ArgumentList $arguments -WorkingDirectory $root -Verb RunAs -PassThru -Wait
+    if ($child.ExitCode -ne 0) { throw 'Boot setup incomplete. Check TTDramaDaily before retrying.' }
+    return
+}
+$credential = Get-Credential -UserName $account -Message 'TTDramaDaily - Run at startup before sign-in. Enter the Windows account password (not a PIN).'
+if (-not $credential -or $credential.UserName -notin $ids -or -not $credential.Password.Length) {
+    throw 'Cancelled or unexpected Windows account. No task changes made.'
+}
+try {
+    $current = Get-ScheduledTask -TaskPath '\' -TaskName $name
+    if ($current.State -ne 'Ready' -or $current.Description -ne $description -or
+        (Test-Path -LiteralPath (Join-Path $root '.collection-disabled'))) { throw 'Task state changed.' }
+    # Hand the password directly to Task Scheduler. Never pass it on the command line or write it to a file.
+    Register-ScheduledTask -TaskPath '\' -TaskName $name -InputObject $definition -Force -User $account -Password $credential.GetNetworkCredential().Password | Out-Null
+} finally {
+    $credential.Password.Dispose()
+    Remove-Variable credential
+}
+$result = Get-ScheduledTask -TaskPath '\' -TaskName $name
+if (-not $result.Settings.Enabled -or $result.Principal.LogonType -ne 'Password' -or
+    -not ($result.Triggers | Where-Object { $_.CimClass.CimClassName -eq 'MSFT_TaskBootTrigger' })) {
+    throw 'Could not verify the startup trigger.'
+}
+Write-Output 'TTDramaDaily startup enabled. No Windows desktop sign-in required.'
