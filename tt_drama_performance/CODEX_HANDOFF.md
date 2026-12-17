@@ -17,6 +17,11 @@
 
 ## 当前接力记录
 
+### 2026-12-17 美国新机上线前检查
+
+- 已核实新机 Codex 使用 ChatGPT 登录。日报独立的 `browser_profile` 目录尚未创建，数据截止 12-06。下一步在新机按 [MIGRATION.md 第 3 节](MIGRATION.md) 人工登录 TikTok，先本地试采，再离线复核。
+- 两个 Git 仓库均缺提交姓名和邮箱，非交互模拟推送均需要认证。未检测到可用 S3 凭据，发布开关关闭，Pages 和 S3 路径留空。正式发布前补齐并验证，再启用单机定时。当前新机 TTDramaDaily 数量为 0。本次未登录平台、采集、发布或改动调度。
+
 ### 2026-12-17 目标机 Codex CLI 已安装
 
 - 美国 Windows 只有 C 盘一个固定磁盘分区，安装前可用约 798 GiB，TTDrama 目录约 478 MiB，沿用现有位置。当前用户安装 OpenAI 官方签名的独立版 Codex CLI 0.178.0，入口 `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe`。已核对用户 PATH，新 PowerShell 的版本和帮助命令正常，尚未登录 Codex。
