@@ -1,6 +1,6 @@
 # 美国 Windows 新机接手短剧日报
 
-2026-12-16 已确认目标机也是 Windows。原 Windows 的 TTDramaDaily 已禁用，原目录保留 `.collection-disabled`。旧机和开发 Mac 都不要登录或启动采集。仅在美国新机的日常桌面账号下操作。目标机尚未启用。
+2026-12-16 已确认目标机也是 Windows。原 Windows 的 TTDramaDaily 已禁用，原目录保留 `.collection-disabled`。旧机和开发 Mac 都不要登录或启动采集。仅在美国新机的日常桌面账号下操作。2026-12-17 新机已完成前两节安装和离线验收。使用桌面 TT Drama - Project 打开已安装目录，从第 3 节接手，避免重复克隆。
 
 ## 1. 取代码与已发布档案
 

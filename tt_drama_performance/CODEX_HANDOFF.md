@@ -17,6 +17,12 @@
 
 ## 当前接力记录
 
+### 2026-12-17 美国 Windows 已完成安装和离线验收，尚未上线
+
+- 通过用户已连接的 RustDesk，在指定目标机的桌面账号下安装。项目目录为 `%USERPROFILE%\TTDrama\skills\tt_drama_performance`，分享页仓库为同级工作区内的 `tt-drama-report`。桌面 `TT Drama - Project` 只打开文件夹。已存在完整工作树和独立 .venv，不要重复克隆。旧机与 Mac 继续停采。
+- 主仓安装版本 94cc4720，Pages f89510c。使用项目独立的 Python 3.13.14 和系统 Chrome。安装及 pip check 成功，538 档 0 问题，历史 280/281 日至 12-06。69 项测试和 9 条旧断言、动态分集浏览器回归、完整报表离线渲染均通过。安装及测试日志保存在新机 TTDrama 目录。
+- 仅预览六个 UTC 时点和登录后三分钟触发，实际任务数 0。未迁移登录态和凭据，未登录、试采、发布或发送通知。继续时先核对 RustDesk 新机，按 MIGRATION.md 第 3 节在用户在场时人工登录并试采。正式发布还需配置 Git 提交身份，核验两个仓库写权限和 S3 身份，验收后再单独注册并启用任务。新机 PowerShell 默认 Restricted，预览用当前进程 RemoteSigned，未更改系统策略。
+
 ### 2026-12-16 美国目标机确认为 Windows，待远程接手
 
 - 交接入口为 [MIGRATION.md](MIGRATION.md) 和 [WINDOWS_SETUP.md](WINDOWS_SETUP.md)。新版包在 `output/migration/tt-drama-us-windows-20261216.zip`，附同名 .sha256。ZIP 供离线核验，正式运行用两个 Git 工作树。生产档案沿用 12-15 基线，未刷新平台。

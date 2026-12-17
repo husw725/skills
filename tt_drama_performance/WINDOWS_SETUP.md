@@ -2,10 +2,10 @@
 
 旧 Windows 已停采，请保留其禁用任务和本地停采标记。先完成 [迁移说明](MIGRATION.md) 的安装、手工登录、本地试采和正式发布验收。原 `install.bat` 已改为只安装依赖、初始化缺失配置、验证本地存档，不会注册任务。
 
-在新机器的目标桌面用户下，通过 Windows PowerShell 打开项目目录。下面先预览任务定义，不会创建任务。
+在新机器的目标桌面用户下，通过 Windows PowerShell 打开项目目录。下面先预览任务定义，不会创建任务。新机默认执行策略为 Restricted，以下命令仅为当前 PowerShell 进程指定 RemoteSigned，使用 Git 检出的本地脚本。
 
 ```powershell
-powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\prepare_schedule.ps1
 if ($LASTEXITCODE -ne 0) { throw "预览失败，请先排查" }
 ```
 
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw "预览失败，请先排查" }
 
 ```powershell
 $targetComputer = Read-Host '输入已核对的美国新机电脑名'
-powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1 -RegisterDisabled -TargetComputer $targetComputer
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\prepare_schedule.ps1 -RegisterDisabled -TargetComputer $targetComputer
 if ($LASTEXITCODE -ne 0) { throw "注册失败，请勿继续启用" }
 Get-ScheduledTask -TaskName TTDramaDaily -TaskPath '\' | Select-Object TaskName, State, Actions
 (Get-ScheduledTask -TaskName TTDramaDaily -TaskPath '\').Triggers | Select-Object StartBoundary, Delay
@@ -22,7 +22,7 @@ Get-ScheduledTask -TaskName TTDramaDaily -TaskPath '\' | Select-Object TaskName,
 确认任务状态是 Disabled，路径和时点、桌面登录用户及两端 Git/S3 凭据正确，并且没有手工采集在运行，才在新机启用。脚本核对机器名、注册时的账号、执行命令和工作目录，并检查两个仓库的 main 分支和 origin 地址。只启用本脚本为新机注册的任务。启用后可能触发错过时点的补跑。
 
 ```powershell
-powershell.exe -NoProfile -File .\scripts\prepare_schedule.ps1 -EnableExisting -TargetComputer $targetComputer
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\prepare_schedule.ps1 -EnableExisting -TargetComputer $targetComputer
 if ($LASTEXITCODE -ne 0) { throw "未能启用，请核对机器、账号、仓库和任务路径" }
 Get-ScheduledTaskInfo -TaskName TTDramaDaily -TaskPath '\' | Select-Object LastRunTime, LastTaskResult, NextRunTime
 ```
