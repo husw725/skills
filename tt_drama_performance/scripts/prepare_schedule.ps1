@@ -86,20 +86,45 @@ if ($existing.State -ne 'Ready' -or -not $existing.Settings.Enabled) {
 $windowsUser = [Security.Principal.WindowsPrincipal]::new($identity)
 if (-not $windowsUser.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $arguments = '-NoProfile -ExecutionPolicy RemoteSigned -File "{0}" -EnableBoot -TargetComputer "{1}"' -f $PSCommandPath, $env:COMPUTERNAME
-    $child = Start-Process -FilePath "$PSHOME\powershell.exe" -ArgumentList $arguments -WorkingDirectory $root -Verb RunAs -PassThru -Wait
-    if ($child.ExitCode -ne 0) { throw 'Boot setup incomplete. Check TTDramaDaily before retrying.' }
+    try {
+        $child = Start-Process -FilePath "$PSHOME\powershell.exe" -ArgumentList $arguments -WorkingDirectory $root -Verb RunAs -PassThru -Wait
+    } catch {
+        throw 'Administrator approval cancelled or unavailable.'
+    }
+    switch ($child.ExitCode) {
+        0  { return }
+        20 { throw 'Windows credential prompt cancelled or empty. No task changes made.' }
+        21 { throw 'Unexpected Windows account. Use the account that owns TTDramaDaily.' }
+        22 { throw 'Windows rejected the login. Check your Windows password (not PIN) before trying again.' }
+        23 { throw 'Windows did not grant access to register this task.' }
+        24 { throw 'The task changed or started. Check TTDramaDaily and retry when idle.' }
+        25 { throw 'Startup registration could not be verified. Review the task triggers.' }
+        default { throw ('Startup setup failed. Windows result 0x{0:X8}. Check TTDramaDaily.' -f $child.ExitCode) }
+    }
     return
 }
-$credential = Get-Credential -UserName $account -Message 'TTDramaDaily - Run at startup before sign-in. Enter the Windows account password (not a PIN).'
-if (-not $credential -or $credential.UserName -notin $ids -or -not $credential.Password.Length) {
-    throw 'Cancelled or unexpected Windows account. No task changes made.'
-}
 try {
+    $credential = Get-Credential -UserName $account -Message 'TTDramaDaily - Run at startup before sign-in. Enter the Windows account password (not a PIN).'
+} catch {
+    exit 20
+}
+if (-not $credential -or -not $credential.Password.Length) { exit 20 }
+try {
+    if ($credential.UserName -notin $ids) { exit 21 }
     $current = Get-ScheduledTask -TaskPath '\' -TaskName $name
     if ($current.State -ne 'Ready' -or $current.Description -ne $description -or
-        (Test-Path -LiteralPath (Join-Path $root '.collection-disabled'))) { throw 'Task state changed.' }
+        (Test-Path -LiteralPath (Join-Path $root '.collection-disabled'))) { exit 24 }
     # Hand the password directly to Task Scheduler. Never pass it on the command line or write it to a file.
-    Register-ScheduledTask -TaskPath '\' -TaskName $name -InputObject $definition -Force -User $account -Password $credential.GetNetworkCredential().Password | Out-Null
+    Register-ScheduledTask -TaskPath '\' -TaskName $name -InputObject $definition -Force -User $account -Password ($credential.GetNetworkCredential().Password) | Out-Null
+} catch {
+    # Return an error number only. Never log credentials or raw registration parameters.
+    $code = $_.Exception.HResult
+    if ($_.FullyQualifiedErrorId -match '0x([0-9a-f]{8})') { $code = [Convert]::ToInt32($Matches[1], 16) }
+    switch ($code -band 0xffff) {
+        1326 { exit 22 }
+        5    { exit 23 }
+        default { if ($code -eq 0) { exit 1 }; exit $code }
+    }
 } finally {
     $credential.Password.Dispose()
     Remove-Variable credential
@@ -107,6 +132,6 @@ try {
 $result = Get-ScheduledTask -TaskPath '\' -TaskName $name
 if (-not $result.Settings.Enabled -or $result.Principal.LogonType -ne 'Password' -or
     -not ($result.Triggers | Where-Object { $_.CimClass.CimClassName -eq 'MSFT_TaskBootTrigger' })) {
-    throw 'Could not verify the startup trigger.'
+    exit 25
 }
 Write-Output 'TTDramaDaily startup enabled. No Windows desktop sign-in required.'
