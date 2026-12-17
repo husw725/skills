@@ -17,6 +17,11 @@
 
 ## 当前接力记录
 
+### 2026-12-17 目标机 Codex CLI 已安装
+
+- 美国 Windows 只有 C 盘一个固定磁盘分区，安装前可用约 798 GiB，TTDrama 目录约 478 MiB，沿用现有位置。当前用户安装 OpenAI 官方签名的独立版 Codex CLI 0.178.0，入口 `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe`。已核对用户 PATH，新 PowerShell 的版本和帮助命令正常，尚未登录 Codex。
+- 日报仍处于下方的离线验收状态。本次未登录采集平台、未更改定时任务或报表生成后端。
+
 ### 2026-12-17 美国 Windows 已完成安装和离线验收，尚未上线
 
 - 通过用户已连接的 RustDesk，在指定目标机的桌面账号下安装。项目目录为 `%USERPROFILE%\TTDrama\skills\tt_drama_performance`，分享页仓库为同级工作区内的 `tt-drama-report`。桌面 `TT Drama - Project` 只打开文件夹。已存在完整工作树和独立 .venv，不要重复克隆。旧机与 Mac 继续停采。
