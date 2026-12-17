@@ -17,12 +17,13 @@
 
 ## 当前接力记录
 
-### 2026-12-17 美国新机 S3 首发完成，TTDramaDaily 已启用
+### 2026-12-17 美国新机开机自启已配置，首轮定时采集与 S3 发布成功
 
 - 用户选择仅用 S3 维护页面。新机已同步 S3 发布代码与调度脚本，独立启用 S3、快速页和无头 Chrome，关闭 Git 和 Pages 日常同步。无需登录 GitHub。原始档案及修订继续留在新机，更新代码不得覆盖工作树内的 data/ 和 report.html。旧 Windows 停采，Mac 不采集。
 - 新机通过 `daily_update.py --publish-s3-only` 复核 553 份存档并发布，截至 12-14，覆盖 288/289 天，03-29 无数据。读回 S3 两入口、校验全部 51 个分片并还原，与完整报告一致。浏览器实测可加载分集。Mac 与新机均已通过 78 项测试和 9 条旧断言。
-- 新机 `%USERPROFILE%\TTDrama\s3-20261217\` 留有 publish.log、计划任务检查日志及 schedule-verified.xml。临时检查任务实际复用专用登录、两个 S3 HEAD 均 200，退出 0，已删除检查任务。正式任务运行 run_daily.bat，北京时间 03/07/11/15/19/23 点，禁止并发。下一次 12-17 15 点。首次按时运行后查看 daily_update.log、LastTaskResult 及线上版本，详见 [Windows 定时设置](WINDOWS_SETUP.md)。
-- 正式任务当前为 Interactive，登录后 3 分钟补跑。首次尝试开机注册返回 1，复查登录触发器仍在，暂未确认具体原因。已补充分类错误提示。用户可在空闲时双击桌面 TT Drama - Enable Startup 重新授权，在系统窗口输入 Windows 密码。先检查实际触发器，若已是 Password + Boot 则无需重复授权。未重启机器。
+- 用户在美国电脑完成开机授权后，读回正式任务 TTDramaDaily 和导出定义。任务已启用，Password 模式，Limited 权限，开机延迟 3 分钟，无需桌面登录。6 个每日触发器为北京时间 03/07/11/15/19/23 点，IgnoreNew 防并发，允许错过时点后补跑，无登录触发器。无需再次授权。
+- 北京时间 12-17 15:00 自动执行，退出码 0，漏跑 0 次。日志显示 15:21:49 两个 S3 入口均已发布，核验时任务 Ready，下次 19:00。线上完整报告与本地文件摘要匹配，快速页的 51 个分片校验通过，组合后与完整报告一致，截止日仍为 12-14。新机 `%USERPROFILE%\TTDrama\s3-20261217\` 的 startup-verified-1549.txt 记录本次结果，schedule-verified.xml 仅为早期 Interactive 模式存档。
+- 本次未重启、未额外触发采集。最近一次开机早于授权，待下次正常开机后对照 LastBootUpTime、LastRunTime 和 daily_update.log 验证实际开机触发。维护见 [Windows 定时设置](WINDOWS_SETUP.md)。
 
 ### 2026-12-17 美国新机本地试采及 S3 身份验证记录
 
