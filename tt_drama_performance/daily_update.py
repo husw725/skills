@@ -402,7 +402,10 @@ DISABLED_MESSAGE = '此目录已停采，禁止登录、采集和发布。请在
 def open_page(p, headless):
     if collection_disabled():
         raise RuntimeError(DISABLED_MESSAGE)
-    kw = dict(headless=headless,
+    # Drama Center uses ISO calendar dates. In Pacific time the picker can
+    # disable the newest UTC day and label an accepted query one day early.
+    # Scope UTC to this profile's browser context, leaving the OS clock alone.
+    kw = dict(headless=headless, timezone_id='UTC',
               args=['--disable-blink-features=AutomationControlled'],
               viewport={'width': 1440, 'height': 900}, locale='en-US',
               accept_downloads=True)
